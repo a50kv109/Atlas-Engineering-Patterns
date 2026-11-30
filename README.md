@@ -11,20 +11,24 @@
 
 ---
 
-## 1. Project Purpose & Problem Statement
+## 1. Project Purpose & Dual Mission
 
 Engineering stands in educational institutions and research laboratories (such as wind tunnels, bioreactors, laser benches, and power testbeds) require specialized human-machine interfaces. In practice, these interfaces are often built ad-hoc:
 - Controls are placed without consideration for operator cognitive workload or user experience levels.
 - Safety interlocks and telemetry displays are frequently mixed without procedural guardrails, leading to student mistakes or equipment trips.
 - Interface solutions developed in one department are rarely reused across different laboratory installations.
 
-**Atlas Engineering Patterns** is a structured, continuously extensible knowledge repository, graph ontology, and deterministic composition engine. It helps engineers, educators, and software systems design, verify, and assemble safe, ergonomic, and reusable interface configurations for laboratory stands.
+**Atlas Engineering Patterns** is a structured, continuously extensible knowledge repository, graph ontology, and deterministic composition engine fulfilling **two coupled missions** (detailed in [docs/ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md](docs/ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md)):
+1. **Preliminary Engineering Planning:** Transform an initial stand request—even when incomplete or missing technical parameters—into an auditable preliminary engineering plan covering subsystems, candidate patterns (`pat-*`, `prim-*`, `cfg-*`), task order, dependencies, explicit assumptions/unknowns, and task capability boundaries (`CAN_EXECUTE`, `NEEDS_INPUT`, `NEEDS_EXTERNAL_EXPERTISE`) without fabricating silent defaults.
+2. **Cumulative Engineering Knowledge Acquisition:** Continuously accumulate, structure, cross-link, and refine reusable interface knowledge and empirical evidence (`evid-*`) from completed stands, laboratory trials, and authoritative literature, while separating stand-specific instances (`cfg-*`, `impl-*`) from generalized reusable patterns.
+
+Upstream pre-retrieval problem framing and domain classification (`DomainContext`, `4Q`, `ContextEnvelope`, epistemic tuples, and safe gating) are researched in the companion [Engineering Cognition Layer (ECL)](docs/research/engineering-cognition/README.md) (`PRELIMINARY` / `PROPOSED`).
 
 ---
 
 ## 2. Strict Scope Boundary & Non-Goals
 
-The scope of Atlas Engineering Patterns is strictly confined to the configuration of stand interfaces.
+The scope of Atlas Engineering Patterns is strictly confined to the configuration of stand interfaces and preliminary stand engineering planning.
 
 ### In-Scope:
 - Interface layout and ergonomic workspace organization (e.g. split console layouts, multi-monitor decoupling).
@@ -34,15 +38,14 @@ The scope of Atlas Engineering Patterns is strictly confined to the configuratio
 - Procedural guidance, state-gating, and error-prevention guardrails.
 - Adaptation to operator qualification (Secondary School, Undergraduate, Researcher, Certified Operator).
 - Physical display and peripheral configuration (touch panels, hardware E-stop switches).
-- Traceable interface configurations for specific stand types.
+- Traceable interface configurations, preliminary planning handoffs, and explicit knowledge-gap / capability escalation reporting.
 
-### Out-of-Scope (Non-Goals):
-- General-purpose engineering encyclopedias or software design pattern catalogs.
-- Physics simulation or mathematical modeling engines.
-- Electronics, hardware circuit design, and PCB routing.
-- General AI-agent frameworks or chat interfaces.
-- Standalone administrative, billing, inventory, or laboratory management software.
-- E-commerce, blockchain, or consumer mobile applications.
+### Out-of-Scope & Explicit Non-Goals:
+- **Not a universal engineering expert system** or physics simulation / mathematical modeling engine.
+- **Not a replacement for domain specialists or responsible engineers** (capability gaps escalate to human/specialist review).
+- **Not a regulatory certification or functional-safety authority** (software never certifies ISO 13849-1, IEC 62061, or pressure-vessel compliance).
+- **Not a guarantee of pattern correctness or universal applicability** (every record exposes explicit `lifecycleStatus`, `evidenceStatus`, trade-offs, and limitations).
+- Electronics, hardware circuit design, and PCB routing; general AI chat frameworks; standalone administrative/billing software; e-commerce, blockchain, or consumer apps.
 
 ---
 

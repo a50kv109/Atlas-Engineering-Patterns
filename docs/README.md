@@ -1,12 +1,13 @@
 # Index of Project Documentation
 
 **Status:** `PRELIMINARY`  
-**Last Updated:** 2026-11-27  
+**Last Updated:** 2026-11-30  
 **Scope:** Navigation hub for all technical documentation, architectural specifications, implementation reports, and integration audits in the repository.
 
 ---
 
 ## Category 1: Architecture
+* [ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md](ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md) — Dual Mission (Preliminary Engineering Planning & Cumulative Knowledge Acquisition), ECL/Atlas responsibility split, task capability assessment (`CAN_EXECUTE` / `NEEDS_INPUT` / `NEEDS_EXTERNAL_EXPERTISE`), and proposed maturity alignment (`PRELIMINARY`: `SOURCE-CONFIRMED` core + `PROPOSED` extensions)
 * [ARCHITECTURE.md](ARCHITECTURE.md) — Core system architecture and layered design (`SOURCE-CONFIRMED`)
 * [STAND_INTERFACE_DESIGN_PRINCIPLES.md](STAND_INTERFACE_DESIGN_PRINCIPLES.md) — Stand Interface Design Principles: Dual workspace, multi-window layout, core-research separation, research session provenance, and interactive publication workflow (`PRELIMINARY`)
 * [PATTERN_DRA.md](PATTERN_DRA.md) — Deterministic Reasoning Anchor (DRA) 7-stage agent reasoning specification (`SOURCE-CONFIRMED`)
@@ -38,6 +39,8 @@
 * [NHFG_BASELINE_AUDIT.md](NHFG_BASELINE_AUDIT.md) — NHFG baseline audit report (`SOURCE-CONFIRMED`)
 
 ## Category 7: Testing and Audit Reports
+* [ATLAS_INDEPENDENT_CAPABILITY_ASSESSMENT.md](ATLAS_INDEPENDENT_CAPABILITY_ASSESSMENT.md) — Independent technical capability discovery and assessment across `src/atlas/`, `pattern_lens/`, `NHFG`, and `docs/`, separating `CONFIRMED_IMPLEMENTED`, `PARTIALLY_IMPLEMENTED`, `DOCUMENTED_ONLY`, `INFERRED_FROM_ARCHITECTURE`, and `NOT_SUPPORTED` capabilities (`AUDIT`)
+* [ATLAS_MISSION_ALIGNMENT_AUDIT.md](ATLAS_MISSION_ALIGNMENT_AUDIT.md) — Atlas / ECL Purpose & Mission Alignment Audit (`MISSION_ALIGNMENT_COMPLETE_WITH_GAPS`) (`PRELIMINARY` / `AUDIT`)
 * [POST_AUDIT_BASELINE_V1.md](POST_AUDIT_BASELINE_V1.md) — Post-Audit Baseline v1: GitHub synchronization check, documentation & canonical integrity, and AI-agent usability review (`SOURCE-CONFIRMED`)
 * [REPOSITORY_AUDIT_REPORT.md](REPOSITORY_AUDIT_REPORT.md) — Comprehensive repository audit report, findings classification, and corrections log (`SOURCE-CONFIRMED`)
 * [NHFG_IMPLEMENTATION_REPORT.md](NHFG_IMPLEMENTATION_REPORT.md) — NHFG implementation report (`SOURCE-CONFIRMED`)

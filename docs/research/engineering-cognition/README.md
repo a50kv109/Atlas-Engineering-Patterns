@@ -15,7 +15,7 @@ However, inspecting the current architecture reveals a **pre-retrieval cognitive
 - `RetrievalEngine.composeSolution(query: StandRequirementQuery)` and `pattern_lens` begin *only after* an agent or engineer has already formulated structured stand parameters (`purpose`, `userLevel`, `requiredCapabilities`, `screensCount`, `peripherals`, `hardConstraints`).
 - Neither subsystem guides an AI agent on **how to decompose an unstructured engineering request**, resolve the **governing subject domain(s)** (`DomainContext` + `DomainKnowledgeProfile`), separate facts/assumptions/unknowns, or safely gate retrieval projection before querying Atlas.
 
-The **Engineering Cognition Layer (ECL)** investigates structured, reusable methodological artifacts that bridge the gap between an unstructured engineering problem and deterministic Atlas stand composition—**without turning Atlas into a general-purpose AI framework, universal mathematical solver, or unconstrained knowledge ontology.**
+The **Engineering Cognition Layer (ECL)** investigates structured, reusable methodological artifacts that bridge the gap between an unstructured engineering problem and deterministic Atlas stand composition—**serving as the pre-retrieval problem decomposition and domain-identification front end for Atlas's Preliminary Engineering Planning mission without turning Atlas into a general-purpose AI framework, universal mathematical solver, or unconstrained knowledge ontology.** See [../../ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md](../../ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md) and [../../ATLAS_MISSION_ALIGNMENT_AUDIT.md](../../ATLAS_MISSION_ALIGNMENT_AUDIT.md).
 
 ---
 
@@ -80,5 +80,12 @@ In full alignment with existing Atlas boundaries (`docs/ARCHITECTURE.md`, `docs/
 |  DRA (pat-deterministic-reasoning-anchor) & VADP (pat-visual-...)     |
 |  - Tool-verified facts vs interpretations vs hypotheses; external     |
 |    tools (e.g., UMFP FormulaPassport, domain solvers)                 |
++-----------------------------------------------------------------------+
+               |  Mission A: Preliminary Plan & Capability Fit (PROPOSED)
+               v
++-----------------------------------------------------------------------+
+|  PRELIMINARY PLANNING & CAPABILITY HANDOFF (Documentation Proposal)   |
+|  - Task Fit: CAN_EXECUTE / NEEDS_INPUT / NEEDS_EXTERNAL_EXPERTISE     |
+|  - Human/Specialist Review -> Mission B Knowledge Acquisition Loop    |
 +-----------------------------------------------------------------------+
 ```

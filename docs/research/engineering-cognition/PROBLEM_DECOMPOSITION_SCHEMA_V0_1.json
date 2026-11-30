@@ -78,8 +78,11 @@
     {
       "description": "Any OPEN SAFETY_CRITICAL entry in uncertainty_and_conflict_register requires retrieval_projection.decision to be RETRIEVAL_BLOCKED.",
       "if": {
+        "type": "object",
+        "required": ["uncertainty_and_conflict_register"],
         "properties": {
           "uncertainty_and_conflict_register": {
+            "type": "array",
             "contains": {
               "type": "object",
               "properties": {
@@ -92,8 +95,10 @@
         }
       },
       "then": {
+        "type": "object",
         "properties": {
           "retrieval_projection": {
+            "type": "object",
             "properties": {
               "decision": { "const": "RETRIEVAL_BLOCKED" },
               "projected_query": { "type": "null" }
@@ -106,8 +111,11 @@
     {
       "description": "Any OPEN entry with blocking_severity BLOCK_ALL_RETRIEVAL forces retrieval_projection.decision to RETRIEVAL_BLOCKED.",
       "if": {
+        "type": "object",
+        "required": ["uncertainty_and_conflict_register"],
         "properties": {
           "uncertainty_and_conflict_register": {
+            "type": "array",
             "contains": {
               "type": "object",
               "properties": {
@@ -120,8 +128,10 @@
         }
       },
       "then": {
+        "type": "object",
         "properties": {
           "retrieval_projection": {
+            "type": "object",
             "properties": {
               "decision": { "const": "RETRIEVAL_BLOCKED" },
               "projected_query": { "type": "null" }
@@ -134,8 +144,11 @@
     {
       "description": "RETRIEVAL_ALLOWED requires domain_resolution_status == RESOLVED and zero OPEN blocking items in the register.",
       "if": {
+        "type": "object",
+        "required": ["retrieval_projection"],
         "properties": {
           "retrieval_projection": {
+            "type": "object",
             "properties": {
               "decision": { "const": "RETRIEVAL_ALLOWED" }
             },
@@ -144,22 +157,28 @@
         }
       },
       "then": {
+        "type": "object",
         "properties": {
           "domain_context": {
+            "type": "object",
             "properties": {
               "domain_resolution_status": { "const": "RESOLVED" }
             },
             "required": ["domain_resolution_status"]
           },
           "uncertainty_and_conflict_register": {
+            "type": "array",
             "items": {
+              "type": "object",
               "if": {
+                "type": "object",
                 "properties": {
                   "resolution_status": { "const": "OPEN" }
                 },
                 "required": ["resolution_status"]
               },
               "then": {
+                "type": "object",
                 "properties": {
                   "blocking_severity": { "const": "NON_BLOCKING" }
                 }
@@ -213,8 +232,10 @@
       "properties": {
         "origin": { "$ref": "#/$defs/ProvenanceOriginEnum" },
         "source_ref": {
-          "type": ["string", "null"],
-          "minLength": 1
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
         },
         "span_note": { "type": "string" }
       }
@@ -265,26 +286,34 @@
       "allOf": [
         {
           "if": {
+            "type": "object",
             "properties": { "grounding": { "const": "UNKNOWN" } },
             "required": ["grounding"]
           },
           "then": {
-            "required": ["missing_kind"]
+            "type": "object",
+            "required": ["missing_kind"],
+            "properties": { "missing_kind": true }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": { "grounding": { "const": "NOT_APPLICABLE" } },
             "required": ["grounding"]
           },
           "then": {
-            "required": ["na_rationale"]
+            "type": "object",
+            "required": ["na_rationale"],
+            "properties": { "na_rationale": true }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": {
               "provenance": {
+                "type": "object",
                 "properties": { "origin": { "const": "AGENT_INFERRED" } },
                 "required": ["origin"]
               }
@@ -292,6 +321,7 @@
             "required": ["provenance"]
           },
           "then": {
+            "type": "object",
             "properties": {
               "grounding": {
                 "enum": ["BOUNDED_INFERENCE", "SPECULATIVE", "UNKNOWN", "NOT_APPLICABLE"]
@@ -354,8 +384,10 @@
           "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]+)*$"
         },
         "created_at": {
-          "type": ["string", "null"],
-          "format": "date-time"
+          "oneOf": [
+            { "type": "string", "format": "date-time" },
+            { "type": "null" }
+          ]
         },
         "provenance": { "$ref": "#/$defs/ProvenanceRecord" }
       }
@@ -453,10 +485,12 @@
       "allOf": [
         {
           "if": {
+            "type": "object",
             "properties": { "who_status": { "const": "RESOLVED" } },
             "required": ["who_status"]
           },
           "then": {
+            "type": "object",
             "properties": {
               "who_actor_refs": {
                 "type": "array",
@@ -467,15 +501,17 @@
         },
         {
           "if": {
+            "type": "object",
             "properties": { "who_status": { "const": "UNKNOWN" } },
             "required": ["who_status"]
           },
           "then": {
+            "type": "object",
             "properties": {
               "who_actor_refs": {
                 "oneOf": [
                   { "type": "array", "maxItems": 0 },
-                  { "const": "UNKNOWN" }
+                  { "type": "string", "const": "UNKNOWN" }
                 ]
               }
             }
@@ -675,8 +711,10 @@
         {
           "description": "If primary_domain is UNKNOWN, domain_resolution_status cannot be RESOLVED.",
           "if": {
+            "type": "object",
             "properties": {
               "primary_domain": {
+                "type": "object",
                 "properties": { "id": { "const": "UNKNOWN" } },
                 "required": ["id"]
               }
@@ -684,6 +722,7 @@
             "required": ["primary_domain"]
           },
           "then": {
+            "type": "object",
             "properties": {
               "domain_resolution_status": {
                 "enum": ["AMBIGUOUS", "UNRESOLVED"]
@@ -694,28 +733,41 @@
         {
           "description": "When secondary_domains is non-empty, domain_intersections must explicitly model at least one cross-domain link.",
           "if": {
+            "type": "object",
             "properties": {
-              "secondary_domains": { "minItems": 1 }
+              "secondary_domains": {
+                "type": "array",
+                "minItems": 1
+              }
             },
             "required": ["secondary_domains"]
           },
           "then": {
+            "type": "object",
             "properties": {
-              "domain_intersections": { "minItems": 1 }
+              "domain_intersections": {
+                "type": "array",
+                "minItems": 1
+              }
             }
           }
         },
         {
           "description": "When domain_resolution_status is AMBIGUOUS or UNRESOLVED, unresolved_domain_questions must be non-empty.",
           "if": {
+            "type": "object",
             "properties": {
               "domain_resolution_status": { "enum": ["AMBIGUOUS", "UNRESOLVED"] }
             },
             "required": ["domain_resolution_status"]
           },
           "then": {
+            "type": "object",
             "properties": {
-              "unresolved_domain_questions": { "minItems": 1 }
+              "unresolved_domain_questions": {
+                "type": "array",
+                "minItems": 1
+              }
             }
           }
         }
@@ -729,8 +781,11 @@
           "required": ["value", "epistemic_tuple"],
           "properties": {
             "value": {
-              "type": ["number", "string", "boolean"],
-              "not": { "enum": ["UNKNOWN", "NOT_APPLICABLE"] }
+              "oneOf": [
+                { "type": "number" },
+                { "type": "string", "not": { "enum": ["UNKNOWN", "NOT_APPLICABLE"] } },
+                { "type": "boolean" }
+              ]
             },
             "unit": { "type": "string" },
             "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
@@ -915,6 +970,7 @@
       "allOf": [
         {
           "if": {
+            "type": "object",
             "properties": {
               "concept_type": { "const": "Property" },
               "is_numeric": { "const": true }
@@ -922,11 +978,14 @@
             "required": ["concept_type", "is_numeric"]
           },
           "then": {
-            "required": ["unit"]
+            "type": "object",
+            "required": ["unit"],
+            "properties": { "unit": true }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": {
               "concept_type": { "const": "Constraint" },
               "origin_kind": { "const": "CONTEXT_ENVELOPE" }
@@ -934,11 +993,14 @@
             "required": ["concept_type", "origin_kind"]
           },
           "then": {
-            "required": ["origin_context_ref"]
+            "type": "object",
+            "required": ["origin_context_ref"],
+            "properties": { "origin_context_ref": true }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": {
               "concept_type": { "const": "Constraint" },
               "origin_kind": { "const": "DOMAIN_LAW" }
@@ -946,7 +1008,9 @@
             "required": ["concept_type", "origin_kind"]
           },
           "then": {
-            "required": ["origin_law_ref"]
+            "type": "object",
+            "required": ["origin_law_ref"],
+            "properties": { "origin_law_ref": true }
           }
         }
       ]
@@ -1005,29 +1069,38 @@
       "allOf": [
         {
           "if": {
+            "type": "object",
             "properties": { "relation_type": { "const": "DERIVED_FROM" } },
             "required": ["relation_type"]
           },
           "then": {
-            "required": ["derivation_kind"]
+            "type": "object",
+            "required": ["derivation_kind"],
+            "properties": { "derivation_kind": true }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": { "relation_type": { "const": "COMPARES_WITH" } },
             "required": ["relation_type"]
           },
           "then": {
-            "required": ["comparison_role"]
+            "type": "object",
+            "required": ["comparison_role"],
+            "properties": { "comparison_role": true }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": { "relation_type": { "const": "REPRESENTS" } },
             "required": ["relation_type"]
           },
           "then": {
-            "required": ["scale_basis_disclosed"]
+            "type": "object",
+            "required": ["scale_basis_disclosed"],
+            "properties": { "scale_basis_disclosed": true }
           }
         }
       ]
@@ -1109,17 +1182,25 @@
       "allOf": [
         {
           "if": {
+            "type": "object",
             "properties": {
               "problem_type": { "const": "UNRESOLVED_DEPENDENCY" }
             },
             "required": ["problem_type"]
           },
           "then": {
-            "required": ["source_ref", "target_ref", "candidate_relation_types"]
+            "type": "object",
+            "required": ["source_ref", "target_ref", "candidate_relation_types"],
+            "properties": {
+              "source_ref": true,
+              "target_ref": true,
+              "candidate_relation_types": true
+            }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": {
               "impact": { "const": "SAFETY_CRITICAL" },
               "resolution_status": { "const": "OPEN" }
@@ -1127,6 +1208,7 @@
             "required": ["impact", "resolution_status"]
           },
           "then": {
+            "type": "object",
             "properties": {
               "blocking_severity": { "const": "BLOCK_ALL_RETRIEVAL" }
             }
@@ -1172,19 +1254,22 @@
       "allOf": [
         {
           "if": {
+            "type": "object",
             "properties": { "mapping_status": { "const": "AMBIGUOUS" } },
             "required": ["mapping_status"]
           },
           "then": {
+            "type": "object",
             "required": ["ambiguity_candidates"],
             "properties": {
               "normalized_tag": { "type": "null" },
-              "ambiguity_candidates": { "minItems": 2 }
+              "ambiguity_candidates": { "type": "array", "minItems": 2 }
             }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": {
               "mapping_status": {
                 "enum": ["UNRESOLVED_CAPABILITY", "OUT_OF_ATLAS_SCOPE"]
@@ -1193,9 +1278,11 @@
             "required": ["mapping_status"]
           },
           "then": {
+            "type": "object",
             "required": ["unsupported_reason"],
             "properties": {
-              "normalized_tag": { "type": "null" }
+              "normalized_tag": { "type": "null" },
+              "unsupported_reason": true
             }
           }
         }
@@ -1307,22 +1394,26 @@
       "allOf": [
         {
           "if": {
+            "type": "object",
             "properties": { "decision": { "const": "RETRIEVAL_BLOCKED" } },
             "required": ["decision"]
           },
           "then": {
+            "type": "object",
             "properties": {
               "projected_query": { "type": "null" },
-              "capability_probe_tags": { "maxItems": 0 }
+              "capability_probe_tags": { "type": "array", "maxItems": 0 }
             }
           }
         },
         {
           "if": {
+            "type": "object",
             "properties": { "decision": { "const": "RETRIEVAL_ALLOWED" } },
             "required": ["decision"]
           },
           "then": {
+            "type": "object",
             "properties": {
               "projected_query": { "type": "object" }
             }
@@ -1330,12 +1421,14 @@
         },
         {
           "if": {
+            "type": "object",
             "properties": { "decision": { "const": "PARTIAL_RETRIEVAL_ONLY" } },
             "required": ["decision"]
           },
           "then": {
+            "type": "object",
             "properties": {
-              "blocked_aspects": { "minItems": 1 }
+              "blocked_aspects": { "type": "array", "minItems": 1 }
             }
           }
         }

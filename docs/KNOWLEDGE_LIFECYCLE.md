@@ -34,6 +34,10 @@ Entities in Atlas Engineering Patterns progress through defined lifecycle states
 +-----------------------------------------------------------------------------------+
 ```
 
+### 1.1 Canonical `LifecycleStatus` vs. Proposed Cross-Stand Maturity Alignment
+- The seven `LifecycleStatus` states above (`PROPOSED`, `SPECIFIED`, `IMPLEMENTED`, `TESTED`, `MEASURED`, `INDEPENDENTLY_VERIFIED`, `DEPRECATED` in `src/atlas/types.ts`) are **`SOURCE-CONFIRMED`** and track **per-entity verification maturity**.
+- For cumulative cross-stand knowledge acquisition (Mission B), [ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md](ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md) §6 proposes an orthogonal conceptual generalization progression (`OBSERVED` $\to$ `REPRODUCED` $\to$ `VALIDATED` $\to$ `GENERALIZED` $\to$ `CANONICAL`) as **documentation guidance only** (not a runtime enum change), highlighting that a single `IMPLEMENTED` record is not yet `GENERALIZED` across independent stands.
+
 ---
 
 ## 2. Ingestion Pipeline Stages

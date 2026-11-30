@@ -62,3 +62,9 @@ Its primary design rules are **domain gating ahead of specialization** and **zer
 1. **Domain Discovery Loop (Stage 6/8 $\to$ Stage 3–4):** When concept/method analysis reveals a coupled domain (e.g., thermal noise or Nyquist anti-aliasing in a mechanical stand), re-enter Stage 3–4 to add `secondary_domains[]` and `domain_intersections[]`.
 2. **Clarification Loop (Stage 10 $\to$ Stage 2/4/5):** When `RETRIEVAL_BLOCKED` or `PARTIAL_RETRIEVAL_ONLY` fires, return `required_resolution_action` prompts and resume cleanly upon user answer.
 3. **Post-Verification Discovery Loop (`DRA`/`VADP` $\to$ Stage 3/6):** If empirical trials or external verification falsify an `ASSUMPTION`, re-enter Stage 3 or Stage 6 with updated domain bounds.
+
+---
+
+## 5. Position Within Atlas's Dual Mission (`PROPOSED`)
+
+In [../../ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md](../../ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md), this 10-stage ECL pipeline executes the upstream **Problem Decomposition** and **Domain & Context Identification** phases of **Mission A (Preliminary Engineering Planning)**—even when technical parameters are incomplete—feeding downstream Atlas retrieval, candidate configuration synthesis, task-level capability assessment (`CAN_EXECUTE | NEEDS_INPUT | NEEDS_EXTERNAL_EXPERTISE`), and human/specialist review. Verified lessons, configurations, and empirical evidence (`evid-*`) from executed stands feed back into **Mission B (Cumulative Knowledge Acquisition)** via `IngestionEngine` and peer review.

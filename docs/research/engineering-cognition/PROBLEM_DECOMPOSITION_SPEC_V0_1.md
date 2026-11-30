@@ -15,6 +15,7 @@
 
 * **Core Design Equation (`PROPOSED`):** *Universal Cognition + Domain Knowledge + Explicit Uncertainty + Deterministic Verification.*
 * **Atlas Boundary Preservation (`CONFIRMED`):** `StandRequirementQuery` (`src/atlas/types.ts` lines 159–169) accepts 9 fields (`standName`, `purpose`, `userLevel`, `requiredCapabilities`, `screensCount`, `peripherals`, `hardConstraints`, `accessibilityNeeds`, `optionalPreferences`). `ProblemDecompositionSpec v0.1` **does not alter `StandRequirementQuery`**; instead, its `retrieval_projection` section emits a safely filtered projection (or blocks projection cleanly) while retaining full problem semantics, domain rules, epistemic tuples, and unresolved gaps upstream.
+* **Preliminary Planning Scope Note (`PROPOSED`):** Within Atlas's Preliminary Engineering Planning mission ([../../ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md](../../ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md)), `ProblemDecompositionSpec v0.1` supplies the **upstream decomposition, domain-context, and safe projection contract**; downstream unified `PreliminaryPlan` handoff packaging and explicit task-level `CAN_EXECUTE | NEEDS_INPUT | NEEDS_EXTERNAL_EXPERTISE` slots are documented as **future proposed extensions** and are intentionally outside `v0.1.0` JSON Schema.
 
 ---
 

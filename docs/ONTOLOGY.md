@@ -62,6 +62,10 @@ The Atlas Engineering Patterns ontology strictly isolates five distinct classes 
 - **Key Attributes**: `evidenceType`, `methodology`, `sampleSize`, `measuredMetrics` (metric, value, baselineComparison), `sourceCitation`, `verifiedDate`.
 - **Constraint**: Must report measured data with concrete units and verifiable citations.
 
+### 1.6 Cumulative Knowledge Accumulation Boundary
+- During **preliminary stand planning** (Mission A), Atlas retrieves compatible `prim-*`, `pat-*`, and `cfg-*` entities alongside their `VERIFIED_BY` evidence backing and explicit gaps.
+- During **cumulative knowledge acquisition** (Mission B), completed stand builds (`cfg-*`, `impl-*`) and trials/failure logs (`evid-*`) inform future reusable abstractions (`pat-*`, `prim-*`), **but a single `impl-*` or `cfg-*` never automatically promotes or proves universal validity of a `pat-*`**. See [ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md](ATLAS_MISSION_AND_KNOWLEDGE_LIFECYCLE.md).
+
 ---
 
 ## 2. Relationship Vocabulary & Relational Semantics
