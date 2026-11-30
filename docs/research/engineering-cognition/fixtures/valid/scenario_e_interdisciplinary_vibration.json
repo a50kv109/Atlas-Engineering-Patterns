@@ -1,0 +1,481 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "Scenario E analytical fixture: multi-domain vibration rig with UNRESOLVED_DEPENDENCY in Register and PARTIAL_RETRIEVAL_ONLY."
+  },
+  "request_identity": {
+    "request_id": "req-scenario-e-vibration",
+    "original_request": "Design a dual-screen research testbed for active structural vibration suppression combining a mechanical shaker, accelerometer array, real-time FFT waterfall spectra, sensor anti-aliasing checks, and PID feedback damping.",
+    "normalized_summary": {
+      "text": "Dual-screen research testbed for active structural vibration suppression with shaker, accelerometers, FFT waterfall, anti-aliasing checks, and PID feedback damping.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-scenario-e-vibration" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "created_at": null,
+    "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Structural beam/frame, mechanical shaker, accelerometer array, FFT spectral waterfall, anti-aliasing filter, PID feedback loop.",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-shaker", "obj-accelerometer", "prop-accel-mps2"],
+    "who_status": "RESOLVED",
+    "who_actor_refs": ["subj-researcher"],
+    "candidate_user_level": "RESEARCHER",
+    "why_objective_refs": ["pur-active-vibration-suppression"],
+    "candidate_stand_purpose": "RESEARCH_BENCH",
+    "how_mechanism_refs": ["mech-fft-waterfall", "mech-pid-damping-loop"],
+    "selected_methods": ["Modal FFT Analysis", "Nyquist Anti-Aliasing", "PID Preview-Validate-Commit"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-physics",
+        "label": "Physics",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      {
+        "id": "disc-engineering-sciences",
+        "label": "Engineering Sciences",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-classical-mechanics",
+      "label": "Classical Mechanics",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [
+      {
+        "id": "dom-theory-of-oscillations",
+        "label": "Theory of Oscillations",
+        "epistemic_tuple": {
+          "grounding": "BOUNDED_INFERENCE",
+          "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-e" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      {
+        "id": "dom-signal-processing",
+        "label": "Signal Processing",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      {
+        "id": "dom-measurement-science",
+        "label": "Measurement Science",
+        "epistemic_tuple": {
+          "grounding": "BOUNDED_INFERENCE",
+          "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-e" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      {
+        "id": "dom-control-theory",
+        "label": "Control Theory",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "application_domain": {
+      "value": "RESEARCH_LABORATORY",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "INTERLOCKED",
+      "standard_refs": [],
+      "compliance_status": "UNVERIFIED",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "domain_intersections": [
+      {
+        "intersection_id": "dint-e1",
+        "source_domain": "dom-theory-of-oscillations",
+        "target_domain": "dom-signal-processing",
+        "relation_type": "methodological_dependency",
+        "shared_variables": ["modal_frequency_hz", "fft_bin_resolution"],
+        "conflict_risk": "MODERATE",
+        "epistemic_tuple": {
+          "grounding": "BOUNDED_INFERENCE",
+          "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-e" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      {
+        "intersection_id": "dint-e2",
+        "source_domain": "dom-theory-of-oscillations",
+        "target_domain": "dom-control-theory",
+        "relation_type": "interdisciplinary_intersection",
+        "shared_variables": ["pid_phase_margin", "structural_resonance_peak"],
+        "conflict_risk": "HIGH",
+        "epistemic_tuple": {
+          "grounding": "BOUNDED_INFERENCE",
+          "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-e" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-classical-mechanics",
+        "registry_profile_id": "dkp-mechanics-v0.1",
+        "overall_coverage": "PARTIAL",
+        "facet_coverage": {
+          "domain_concepts": "AVAILABLE",
+          "domain_relations": "AVAILABLE",
+          "laws_theorems": "AVAILABLE",
+          "invariants": "AVAILABLE",
+          "accepted_methods": "AVAILABLE",
+          "domain_constraints": "PARTIAL",
+          "validation_verification_methods": "AVAILABLE",
+          "measurement_uncertainty": "PARTIAL",
+          "safety_profile": "UNAVAILABLE",
+          "evidence_requirements": "AVAILABLE"
+        },
+        "register_refs": ["reg-E1"]
+      }
+    ],
+    "domain_resolution_status": "PARTIALLY_RESOLVED",
+    "unresolved_domain_questions": ["reg-E1"]
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-temporal-e",
+      "status": "PARTIAL",
+      "sampling_rate_hz": {
+        "value": "UNKNOWN",
+        "register_ref": "reg-E1",
+        "epistemic_tuple": {
+          "grounding": "UNKNOWN",
+          "missing_kind": "OMITTED_IN_INPUT",
+          "provenance": { "origin": "UNKNOWN", "source_ref": null },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-spatial-e",
+      "status": "SPECIFIED",
+      "screens_count": 2,
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-safety-e",
+      "status": "PARTIAL",
+      "hazard_tier": "INTERLOCKED",
+      "peripherals": ["Dual Monitor Output"],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev-e",
+      "mode": "IRREVERSIBLE_PHYSICAL",
+      "notes": "Mechanical shaker excitation near resonance can cause structural fatigue damage.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op-e",
+      "status": "PARTIAL",
+      "valid_regime_notes": "Max shaker force and bandwidth limits not stated.",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "subj-researcher",
+      "concept_type": "Subject",
+      "label": "Vibration Research Operator",
+      "user_level": "RESEARCHER",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "obj-shaker",
+      "concept_type": "Object",
+      "label": "Electrodynamic Mechanical Shaker",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "obj-accelerometer",
+      "concept_type": "Object",
+      "label": "Accelerometer Array",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "prop-accel-mps2",
+      "concept_type": "Property",
+      "label": "Structural Acceleration",
+      "is_numeric": true,
+      "unit": "m/s^2",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "DOMAIN_STANDARD", "source_ref": "dkp-mechanics-v0.1" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "pur-active-vibration-suppression",
+      "concept_type": "Purpose",
+      "label": "Modal characterization and active vibration damping",
+      "stand_purpose": "RESEARCH_BENCH",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "mech-fft-waterfall",
+      "concept_type": "Mechanism",
+      "label": "Real-time FFT waterfall spectral visualizer",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "mech-pid-damping-loop",
+      "concept_type": "Mechanism",
+      "label": "Closed-loop PID damping controller",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "con-nyquist-anti-alias",
+      "concept_type": "Constraint",
+      "label": "Sampling frequency must satisfy Nyquist anti-aliasing criterion relative to max structural frequency",
+      "origin_kind": "DOMAIN_LAW",
+      "origin_law_ref": "law-nyquist-shannon-sampling",
+      "is_hard_constraint": true,
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "DOMAIN_STANDARD", "source_ref": "dkp-signal-processing-v0.1" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [
+    {
+      "relation_id": "rel-e1",
+      "relation_type": "MEASURES",
+      "source_ref": "obj-accelerometer",
+      "target_ref": "prop-accel-mps2",
+      "direction": "DIRECTED",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-e" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "relation_id": "rel-e2",
+      "relation_type": "DERIVED_FROM",
+      "source_ref": "con-nyquist-anti-alias",
+      "target_ref": "law-nyquist-shannon-sampling",
+      "direction": "DIRECTED",
+      "derivation_kind": "NORMATIVE_LAW_DERIVATION",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "DOMAIN_STANDARD", "source_ref": "dkp-signal-processing-v0.1" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "uncertainty_and_conflict_register": [
+    {
+      "entry_id": "reg-E1",
+      "affected_ref": "context_envelope.temporal_and_realtime.sampling_rate_hz",
+      "problem_type": "MISSING_INFORMATION",
+      "description": "DAQ sampling rate, PID control-loop Hz, and max shaker force overload thresholds are omitted.",
+      "sources": [{ "origin": "UNKNOWN", "source_ref": null }],
+      "impact": "DOMAIN_CORRECTNESS",
+      "resolution_status": "OPEN",
+      "blocking_severity": "BLOCK_SPECIALIZED_OR_ROLE_GATED",
+      "required_resolution_action": "Supply DAQ sample rate (Hz), control-loop rate (Hz), and hardware shaker force limit before closed-loop actuation controls."
+    },
+    {
+      "entry_id": "reg-E2",
+      "affected_ref": "obj-shaker->obj-accelerometer",
+      "problem_type": "UNRESOLVED_DEPENDENCY",
+      "description": "Suspected mechanical mount coupling between shaker base and accelerometer noise floor; physical mechanism unverified.",
+      "sources": [{ "origin": "AGENT_INFERRED", "source_ref": "scenario-e" }],
+      "impact": "DOMAIN_CORRECTNESS",
+      "resolution_status": "OPEN",
+      "blocking_severity": "WARN_ONLY",
+      "required_resolution_action": "Measure baseline noise floor with shaker powered vs unpowered.",
+      "source_ref": "obj-shaker",
+      "target_ref": "obj-accelerometer",
+      "candidate_relation_types": ["CAUSES", "MEASURES"]
+    }
+  ],
+  "retrieval_projection": {
+    "decision": "PARTIAL_RETRIEVAL_ONLY",
+    "projected_query": null,
+    "capability_probe_tags": ["waterfall", "fft", "multi-monitor", "telemetry", "validation"],
+    "capability_normalizations": [
+      {
+        "raw_phrase": "real-time FFT waterfall spectra",
+        "normalized_tag": "fft",
+        "mapping_status": "INFERRED_DECOMPOSITION",
+        "mapping_provenance": "bl07-policy:v0.1#fft-decomposition"
+      },
+      {
+        "raw_phrase": "real-time FFT waterfall spectra",
+        "normalized_tag": "waterfall",
+        "mapping_status": "EXACT_MATCH",
+        "mapping_provenance": "canonical-tag-exact:canonicalData.ts"
+      },
+      {
+        "raw_phrase": "dual-screen",
+        "normalized_tag": "multi-monitor",
+        "mapping_status": "CONTROLLED_ALIAS",
+        "mapping_provenance": "controlled-alias-lexicon:v0.1#alias-multi-monitor"
+      }
+    ],
+    "blocked_aspects": [
+      {
+        "item_ref": "mech-pid-damping-loop",
+        "reason": "Closed-loop PID shaker actuation interlock thresholds require loop rate and max force limits.",
+        "register_ref": "reg-E1"
+      }
+    ],
+    "projection_warnings": [
+      "Partial retrieval covers dual-screen FFT waterfall telemetry layout only; PID actuator interlock parameters are blocked."
+    ]
+  }
+}

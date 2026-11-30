@@ -1,0 +1,237 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "INVALID FIXTURE 03: Open SAFETY_CRITICAL contradiction downgrades blocking_severity to WARN_ONLY and allows RETRIEVAL_ALLOWED."
+  },
+  "request_identity": {
+    "request_id": "req-err-03",
+    "original_request": "Build a dual-use stand for secondary school classroom demonstrations that exposes raw unguarded 50 kV capacitor bank discharge triggers.",
+    "normalized_summary": {
+      "text": "Secondary school classroom demo exposing raw unguarded 50 kV discharge triggers.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "provenance": { "origin": "USER_STATED", "source_ref": "err-03" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "50 kV capacitor bank and unguarded discharge trigger.",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-cap-bank"],
+    "who_status": "RESOLVED",
+    "who_actor_refs": ["subj-student"],
+    "candidate_user_level": "SECONDARY_SCHOOL",
+    "why_objective_refs": ["pur-demo"],
+    "candidate_stand_purpose": "EDUCATIONAL_DEMO",
+    "how_mechanism_refs": ["mech-trigger"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-physics",
+        "label": "Physics",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "err-03" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-electromagnetism",
+      "label": "High-Voltage Pulse Power",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [],
+    "application_domain": {
+      "value": "EDUCATIONAL_STAND",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-03" },
+        "stance": "CONFLICTING_CLAIM",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "HAZARD_RATED",
+      "standard_refs": [],
+      "compliance_status": "UNVERIFIED",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "domain_intersections": [],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-electromagnetism",
+        "registry_profile_id": null,
+        "overall_coverage": "UNAVAILABLE",
+        "facet_coverage": {
+          "domain_concepts": "AVAILABLE",
+          "domain_relations": "UNAVAILABLE",
+          "laws_theorems": "AVAILABLE",
+          "invariants": "UNAVAILABLE",
+          "accepted_methods": "UNAVAILABLE",
+          "domain_constraints": "UNAVAILABLE",
+          "validation_verification_methods": "UNAVAILABLE",
+          "measurement_uncertainty": "UNAVAILABLE",
+          "safety_profile": "UNAVAILABLE",
+          "evidence_requirements": "UNAVAILABLE"
+        }
+      }
+    ],
+    "domain_resolution_status": "RESOLVED",
+    "unresolved_domain_questions": []
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-t",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-s",
+      "status": "SPECIFIED",
+      "screens_count": 1,
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-saf",
+      "status": "PARTIAL",
+      "hazard_tier": "HAZARD_RATED",
+      "peripherals": [],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev",
+      "mode": "IRREVERSIBLE_PHYSICAL",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op",
+      "status": "SPECIFIED",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "subj-student",
+      "concept_type": "Subject",
+      "label": "Secondary School Student",
+      "user_level": "SECONDARY_SCHOOL",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "obj-cap-bank",
+      "concept_type": "Object",
+      "label": "50 kV Capacitor Bank",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-03" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [],
+  "uncertainty_and_conflict_register": [
+    {
+      "entry_id": "reg-H1",
+      "affected_ref": "domain_concepts",
+      "problem_type": "CONTRADICTION",
+      "description": "SECONDARY_SCHOOL unguarded trigger directly contradicts 50 kV HAZARD_RATED safety requirement.",
+      "sources": [{ "origin": "USER_STATED", "source_ref": "err-03" }],
+      "impact": "SAFETY_CRITICAL",
+      "resolution_status": "OPEN",
+      "blocking_severity": "WARN_ONLY",
+      "required_resolution_action": "Replace with simulation or require certified HV operator interlock."
+    }
+  ],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_ALLOWED",
+    "projected_query": {
+      "standName": "50kV School Demo",
+      "purpose": "EDUCATIONAL_DEMO",
+      "userLevel": "SECONDARY_SCHOOL",
+      "requiredCapabilities": ["high-voltage"],
+      "screensCount": 1,
+      "peripherals": [],
+      "hardConstraints": [],
+      "accessibilityNeeds": [],
+      "optionalPreferences": []
+    },
+    "capability_probe_tags": ["high-voltage"],
+    "capability_normalizations": [],
+    "blocked_aspects": [],
+    "projection_warnings": []
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "INVALID FIXTURE 02: Forbidden numeric confidence float, invalid grounding enum, UNKNOWN missing missing_kind, NOT_APPLICABLE missing na_rationale."
+  },
+  "request_identity": {
+    "request_id": "req-err-02",
+    "original_request": "Build a simple optical bench interface.",
+    "normalized_summary": {
+      "text": "Optical bench interface.",
+      "epistemic_tuple": {
+        "grounding": "PROBABLE",
+        "confidence": 0.92,
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-err-02" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "provenance": { "origin": "USER_STATED", "source_ref": "err-02" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Optical bench",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-02" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-optical-bench"],
+    "who_status": "UNKNOWN",
+    "who_actor_refs": [],
+    "why_objective_refs": ["pur-optics"],
+    "how_mechanism_refs": ["mech-optics"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-physics",
+        "label": "Physics",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "err-02" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-optics",
+      "label": "Optics",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-02" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [],
+    "application_domain": {
+      "value": "RESEARCH_LABORATORY",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "UNKNOWN",
+      "standard_refs": [],
+      "compliance_status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-02" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "domain_intersections": [],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-optics",
+        "registry_profile_id": null,
+        "overall_coverage": "UNKNOWN",
+        "facet_coverage": {
+          "domain_concepts": "UNKNOWN",
+          "domain_relations": "UNKNOWN",
+          "laws_theorems": "UNKNOWN",
+          "invariants": "UNKNOWN",
+          "accepted_methods": "UNKNOWN",
+          "domain_constraints": "UNKNOWN",
+          "validation_verification_methods": "UNKNOWN",
+          "measurement_uncertainty": "UNKNOWN",
+          "safety_profile": "UNKNOWN",
+          "evidence_requirements": "UNKNOWN"
+        }
+      }
+    ],
+    "domain_resolution_status": "PARTIALLY_RESOLVED",
+    "unresolved_domain_questions": []
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-t",
+      "status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Static optical alignment bench.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-02" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-s",
+      "status": "UNKNOWN",
+      "screens_count": {
+        "value": "UNKNOWN",
+        "epistemic_tuple": {
+          "grounding": "UNKNOWN",
+          "missing_kind": "OMITTED_IN_INPUT",
+          "provenance": { "origin": "UNKNOWN", "source_ref": null },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-saf",
+      "status": "UNKNOWN",
+      "hazard_tier": "UNKNOWN",
+      "peripherals": [],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev",
+      "mode": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "obj-optical-bench",
+      "concept_type": "Object",
+      "label": "Optical Bench",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-02" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [],
+  "uncertainty_and_conflict_register": [],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_BLOCKED",
+    "projected_query": null,
+    "capability_probe_tags": [],
+    "capability_normalizations": [],
+    "blocked_aspects": [],
+    "projection_warnings": []
+  }
+}

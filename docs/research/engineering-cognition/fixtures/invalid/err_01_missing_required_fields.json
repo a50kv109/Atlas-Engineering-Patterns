@@ -1,0 +1,142 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "INVALID FIXTURE 01: Missing required fields (request_identity.original_request and top-level domain_context)."
+  },
+  "request_identity": {
+    "request_id": "req-err-01",
+    "normalized_summary": {
+      "text": "Missing original_request violates verbatim provenance requirement.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-err-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "provenance": { "origin": "USER_STATED", "source_ref": "err-01" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Oscilloscope telemetry stand.",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-scope"],
+    "who_status": "UNKNOWN",
+    "who_actor_refs": [],
+    "why_objective_refs": ["pur-inspect"],
+    "how_mechanism_refs": ["mech-scope"]
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-t",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-s",
+      "status": "UNKNOWN",
+      "screens_count": {
+        "value": "UNKNOWN",
+        "epistemic_tuple": {
+          "grounding": "UNKNOWN",
+          "missing_kind": "OMITTED_IN_INPUT",
+          "provenance": { "origin": "UNKNOWN", "source_ref": null },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-saf",
+      "status": "UNKNOWN",
+      "hazard_tier": "UNKNOWN",
+      "peripherals": [],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev",
+      "mode": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "obj-scope",
+      "concept_type": "Object",
+      "label": "Oscilloscope",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [],
+  "uncertainty_and_conflict_register": [],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_BLOCKED",
+    "projected_query": null,
+    "capability_probe_tags": [],
+    "capability_normalizations": [],
+    "blocked_aspects": [],
+    "projection_warnings": []
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "Fully resolved control fixture yielding RETRIEVAL_ALLOWED and valid 9-field StandRequirementQuery."
+  },
+  "request_identity": {
+    "request_id": "req-resolved-allowed-01",
+    "original_request": "Build a dual-screen research bench console for an undergraduate or researcher? Wait: Build a 2-screen research bench interface for a researcher inspecting time-series telemetry and epistemic status with mouse or touchpad.",
+    "normalized_summary": {
+      "text": "2-screen research bench UI for a researcher inspecting time-series telemetry and epistemic status using mouse or touchpad.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-resolved-allowed-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "created_at": "2026-11-30T04:50:00Z",
+    "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Dual-monitor telemetry waveforms and epistemic status badges.",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-telemetry-stream"],
+    "who_status": "RESOLVED",
+    "who_actor_refs": ["subj-researcher"],
+    "candidate_user_level": "RESEARCHER",
+    "why_objective_refs": ["pur-research-telemetry"],
+    "candidate_stand_purpose": "RESEARCH_BENCH",
+    "how_mechanism_refs": ["mech-dual-screen-telemetry"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-engineering-sciences",
+        "label": "Engineering Sciences",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-measurement-science",
+      "label": "Measurement Science",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [],
+    "application_domain": {
+      "value": "RESEARCH_LABORATORY",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "NONE",
+      "standard_refs": [],
+      "compliance_status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Passive read-only telemetry inspection interface without physical actuation.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "domain_intersections": [],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-measurement-science",
+        "registry_profile_id": "dkp-measurement-science-v0.1",
+        "overall_coverage": "AVAILABLE",
+        "facet_coverage": {
+          "domain_concepts": "AVAILABLE",
+          "domain_relations": "AVAILABLE",
+          "laws_theorems": "AVAILABLE",
+          "invariants": "AVAILABLE",
+          "accepted_methods": "AVAILABLE",
+          "domain_constraints": "AVAILABLE",
+          "validation_verification_methods": "AVAILABLE",
+          "measurement_uncertainty": "AVAILABLE",
+          "safety_profile": "NOT_APPLICABLE",
+          "evidence_requirements": "AVAILABLE"
+        },
+        "register_refs": []
+      }
+    ],
+    "domain_resolution_status": "RESOLVED",
+    "unresolved_domain_questions": []
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-temporal-r1",
+      "status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Passive telemetry review screen; no real-time control actuation.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-spatial-r1",
+      "status": "SPECIFIED",
+      "screens_count": 2,
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-safety-r1",
+      "status": "SPECIFIED",
+      "hazard_tier": "NONE",
+      "peripherals": ["Dual Monitor Output", "Mouse or Touchpad"],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev-r1",
+      "mode": "REVERSIBLE_SANDBOX",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op-r1",
+      "status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Standard office/lab workstation conditions.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "subj-researcher",
+      "concept_type": "Subject",
+      "label": "Bench Researcher",
+      "user_level": "RESEARCHER",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "obj-telemetry-stream",
+      "concept_type": "Object",
+      "label": "Time-Series Telemetry Stream",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "pur-research-telemetry",
+      "concept_type": "Purpose",
+      "label": "Inspect dual-screen telemetry and epistemic status",
+      "stand_purpose": "RESEARCH_BENCH",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "mech-dual-screen-telemetry",
+      "concept_type": "Mechanism",
+      "label": "Dual-monitor overview and time-series waveform inspection",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "control-fixture-01" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "con-no-null-to-zero",
+      "concept_type": "Constraint",
+      "label": "Missing sensor samples must display NO_DATA rather than 0.0",
+      "origin_kind": "UNIVERSAL_PRINCIPLE",
+      "is_hard_constraint": true,
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "CANONICAL_ATLAS", "source_ref": "pat-epistemic-status-labeling" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [
+    {
+      "relation_id": "rel-r1",
+      "relation_type": "CONSTRAINS",
+      "source_ref": "con-no-null-to-zero",
+      "target_ref": "mech-dual-screen-telemetry",
+      "direction": "DIRECTED",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "CANONICAL_ATLAS", "source_ref": "pat-epistemic-status-labeling" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "uncertainty_and_conflict_register": [],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_ALLOWED",
+    "projected_query": {
+      "standName": "Dual-Screen Research Telemetry Console",
+      "purpose": "RESEARCH_BENCH",
+      "userLevel": "RESEARCHER",
+      "requiredCapabilities": ["telemetry", "time-series", "epistemic-status", "multi-monitor"],
+      "screensCount": 2,
+      "peripherals": ["Dual Monitor Output", "Mouse or Touchpad"],
+      "hardConstraints": ["Missing sensor samples must display NO_DATA rather than 0.0"],
+      "accessibilityNeeds": [],
+      "optionalPreferences": []
+    },
+    "capability_probe_tags": ["telemetry", "time-series", "epistemic-status", "multi-monitor"],
+    "capability_normalizations": [
+      {
+        "raw_phrase": "time-series",
+        "normalized_tag": "time-series",
+        "mapping_status": "EXACT_MATCH",
+        "mapping_provenance": "canonical-tag-exact:canonicalData.ts"
+      },
+      {
+        "raw_phrase": "telemetry",
+        "normalized_tag": "telemetry",
+        "mapping_status": "EXACT_MATCH",
+        "mapping_provenance": "canonical-tag-exact:canonicalData.ts"
+      },
+      {
+        "raw_phrase": "epistemic status",
+        "normalized_tag": "epistemic-status",
+        "mapping_status": "CONTROLLED_ALIAS",
+        "mapping_provenance": "controlled-alias-lexicon:v0.1#alias-epistemic-status"
+      },
+      {
+        "raw_phrase": "2-screen",
+        "normalized_tag": "multi-monitor",
+        "mapping_status": "CONTROLLED_ALIAS",
+        "mapping_provenance": "controlled-alias-lexicon:v0.1#alias-multi-monitor"
+      }
+    ],
+    "blocked_aspects": [],
+    "projection_warnings": []
+  }
+}

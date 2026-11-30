@@ -1,0 +1,392 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "Scenario A analytical fixture: role-independent theoretical geometry stand."
+  },
+  "request_identity": {
+    "request_id": "req-scenario-a-geometry",
+    "original_request": "Build a stand to investigate exact Euclidean triangle and four-circle tangent curvature identities and prove which observed circle invariants hold universally.",
+    "normalized_summary": {
+      "text": "Investigate exact Euclidean triangle and four-circle tangent curvature invariants and route candidate identities toward formal symbolic verification.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-scenario-a-geometry" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "created_at": null,
+    "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Euclidean triangles, four mutually tangent circles, signed curvatures K_i, and dimensionless curvature ratios.",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-triangle-base", "obj-circle-set", "prop-curvature"],
+    "who_status": "UNKNOWN",
+    "who_actor_refs": [],
+    "candidate_user_level": "UNKNOWN",
+    "why_objective_refs": ["pur-prove-curvature-law"],
+    "candidate_stand_purpose": "RESEARCH_BENCH",
+    "how_mechanism_refs": ["mech-vadp-discovery", "mech-dra-proof-routing"],
+    "selected_methods": ["L_const", "L_inv", "VADP", "DRA"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-mathematics",
+        "label": "Mathematics",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-euclidean-geometry",
+      "label": "Euclidean Geometry",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [],
+    "subdomains": [
+      {
+        "id": "dom-constructive-geometry",
+        "label": "Constructive Geometry",
+        "parent_domain_ref": "dom-euclidean-geometry",
+        "epistemic_tuple": {
+          "grounding": "BOUNDED_INFERENCE",
+          "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-a" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "application_domain": {
+      "value": "RESEARCH_LABORATORY",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-a" },
+        "stance": "ASSUMPTION",
+        "assumption_refs": ["assump-research-stand"],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "NONE",
+      "standard_refs": [],
+      "compliance_status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Pure mathematical geometry software investigation without physical hardware hazards.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "domain_intersections": [],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-euclidean-geometry",
+        "registry_profile_id": "dkp-euclidean-geometry-v0.1",
+        "overall_coverage": "PARTIAL",
+        "facet_coverage": {
+          "domain_concepts": "AVAILABLE",
+          "domain_relations": "AVAILABLE",
+          "laws_theorems": "AVAILABLE",
+          "invariants": "AVAILABLE",
+          "accepted_methods": "AVAILABLE",
+          "domain_constraints": "AVAILABLE",
+          "validation_verification_methods": "AVAILABLE",
+          "measurement_uncertainty": "NOT_APPLICABLE",
+          "safety_profile": "NOT_APPLICABLE",
+          "evidence_requirements": "AVAILABLE"
+        },
+        "register_refs": []
+      }
+    ],
+    "domain_resolution_status": "RESOLVED",
+    "unresolved_domain_questions": []
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-temporal-a",
+      "status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Static Euclidean theorem exploration has no real-time hardware DAQ or E-stop latency.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-spatial-a",
+      "status": "PARTIAL",
+      "screens_count": {
+        "value": "UNKNOWN",
+        "register_ref": "reg-A1",
+        "epistemic_tuple": {
+          "grounding": "UNKNOWN",
+          "missing_kind": "OMITTED_IN_INPUT",
+          "provenance": { "origin": "UNKNOWN", "source_ref": null },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-safety-a",
+      "status": "NOT_APPLICABLE",
+      "hazard_tier": "NONE",
+      "peripherals": [],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Non-physical software geometry stand without hazardous actuation.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev-a",
+      "mode": "REVERSIBLE_SANDBOX",
+      "notes": "Software construction edits are completely reversible.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op-a",
+      "status": "SPECIFIED",
+      "preconditions": ["Non-degenerate triangle and positive circle radii (r_i > 0)."],
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "DOMAIN_STANDARD", "source_ref": "dkp-euclidean-geometry-v0.1" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "obj-triangle-base",
+      "concept_type": "Object",
+      "label": "Reference Euclidean Triangle",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "obj-circle-set",
+      "concept_type": "Object",
+      "label": "Four Mutually Tangent Circles",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "prop-curvature",
+      "concept_type": "Property",
+      "label": "Signed Circle Curvature K_i",
+      "is_numeric": true,
+      "unit": "1/length_unit",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "pur-prove-curvature-law",
+      "concept_type": "Purpose",
+      "label": "Discover and formally prove universal curvature identities",
+      "stand_purpose": "RESEARCH_BENCH",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "mech-vadp-discovery",
+      "concept_type": "Mechanism",
+      "label": "Visual analytical discovery workflow (VADP)",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "CANONICAL_ATLAS", "source_ref": "pat-visual-analytical-discovery" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "mech-dra-proof-routing",
+      "concept_type": "Mechanism",
+      "label": "Deterministic Reasoning Anchor symbolic routing",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "CANONICAL_ATLAS", "source_ref": "pat-deterministic-reasoning-anchor" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "con-no-visual-auto-proof",
+      "concept_type": "Constraint",
+      "label": "Visual features cannot auto-promote to ANALYTICALLY_VERIFIED without formal proof",
+      "origin_kind": "DOMAIN_LAW",
+      "origin_law_ref": "law-euclidean-deductive-proof",
+      "is_hard_constraint": true,
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "CANONICAL_ATLAS", "source_ref": "pat-visual-analytical-discovery" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [
+    {
+      "relation_id": "rel-a1",
+      "relation_type": "HAS_PROPERTY",
+      "source_ref": "obj-circle-set",
+      "target_ref": "prop-curvature",
+      "direction": "DIRECTED",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-a" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "relation_id": "rel-a2",
+      "relation_type": "DERIVED_FROM",
+      "source_ref": "prop-curvature",
+      "target_ref": "obj-circle-set",
+      "direction": "DIRECTED",
+      "derivation_kind": "MATHEMATICAL",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "DOMAIN_STANDARD", "source_ref": "dkp-euclidean-geometry-v0.1" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "uncertainty_and_conflict_register": [
+    {
+      "entry_id": "reg-A1",
+      "affected_ref": "context_envelope.spatial_and_environmental.screens_count",
+      "problem_type": "MISSING_INFORMATION",
+      "description": "Display count not specified in request; do not coerce to 1.",
+      "sources": [{ "origin": "UNKNOWN", "source_ref": null }],
+      "impact": "LAYOUT_ONLY",
+      "resolution_status": "OPEN",
+      "blocking_severity": "WARN_ONLY",
+      "required_resolution_action": "Confirm target screen count (1 vs multi-screen) before StandRequirementQuery instantiation."
+    },
+    {
+      "entry_id": "reg-A2",
+      "affected_ref": "four_q_model.who_actor_refs",
+      "problem_type": "MISSING_INFORMATION",
+      "description": "Operator userLevel omitted; task is role-independent non-hazardous pure geometry exploration.",
+      "sources": [{ "origin": "UNKNOWN", "source_ref": null }],
+      "impact": "ROLE_GATING",
+      "resolution_status": "OPEN",
+      "blocking_severity": "WARN_ONLY",
+      "required_resolution_action": "Confirm userLevel (e.g., RESEARCHER or UNDERGRADUATE) before final StandRequirementQuery emission."
+    }
+  ],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_ALLOWED_WITH_WARNINGS",
+    "projected_query": null,
+    "capability_probe_tags": ["geometry", "vadp", "dra", "epistemic-status"],
+    "capability_normalizations": [
+      {
+        "raw_phrase": "Euclidean triangle and four-circle tangent curvature identities",
+        "normalized_tag": "geometry",
+        "mapping_status": "EXACT_MATCH",
+        "mapping_provenance": "canonical-tag-exact:canonicalData.ts"
+      },
+      {
+        "raw_phrase": "prove which observed circle invariants hold universally",
+        "normalized_tag": "dra",
+        "mapping_status": "INFERRED_DECOMPOSITION",
+        "mapping_provenance": "agent-decomposed:bounded-inference:external-proof-routing"
+      },
+      {
+        "raw_phrase": "prove which observed circle invariants hold universally (symbolic prover)",
+        "normalized_tag": null,
+        "mapping_status": "OUT_OF_ATLAS_SCOPE",
+        "mapping_provenance": "bl07-policy:v0.1#out-of-scope",
+        "unsupported_reason": "Atlas UI patterns do not include a symbolic theorem prover; route proof execution to external tool."
+      }
+    ],
+    "blocked_aspects": [],
+    "projection_warnings": [
+      "WHO and screensCount are UNKNOWN; StandRequirementQuery remains null to prevent silent defaults.",
+      "Capability tag discovery only is permitted."
+    ],
+    "explicit_limitations": [
+      "Atlas has no built-in symbolic theorem prover; external verification is required."
+    ]
+  }
+}

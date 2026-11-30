@@ -1,0 +1,1345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas-engineering-patterns.local/schemas/ecl/problem-decomposition-spec-v0.1.json",
+  "title": "ProblemDecompositionSpec v0.1",
+  "description": "Formal structural JSON Schema for the Engineering Cognition Layer (ECL) ProblemDecompositionSpec v0.1 conceptual contract (Stage R2.1). Enforces structural presence, types, cardinalities, enumerations, explicit UNKNOWN/NOT_APPLICABLE representation, and intra-document gate invariants. Structural validity under this schema does NOT prove physical, mathematical, or engineering correctness (see validation_boundaries).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_metadata",
+    "request_identity",
+    "four_q_model",
+    "domain_context",
+    "context_envelope",
+    "domain_concepts",
+    "analytical_relations",
+    "uncertainty_and_conflict_register",
+    "retrieval_projection"
+  ],
+  "properties": {
+    "schema_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_id", "contract_version", "epistemic_baseline"],
+      "properties": {
+        "contract_id": {
+          "type": "string",
+          "const": "ecl-contract-problem-decomposition-spec"
+        },
+        "contract_version": {
+          "type": "string",
+          "const": "0.1.0"
+        },
+        "epistemic_baseline": {
+          "type": "string",
+          "enum": ["PROPOSED", "PRELIMINARY"]
+        },
+        "validation_note": {
+          "type": "string"
+        }
+      }
+    },
+    "request_identity": {
+      "$ref": "#/$defs/RequestIdentity"
+    },
+    "four_q_model": {
+      "$ref": "#/$defs/FourQModel"
+    },
+    "domain_context": {
+      "$ref": "#/$defs/DomainContext"
+    },
+    "context_envelope": {
+      "$ref": "#/$defs/ContextEnvelope"
+    },
+    "domain_concepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/DomainConceptRecord"
+      }
+    },
+    "analytical_relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AnalyticalRelationRecord"
+      }
+    },
+    "uncertainty_and_conflict_register": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RegisterEntry"
+      }
+    },
+    "retrieval_projection": {
+      "$ref": "#/$defs/RetrievalProjection"
+    }
+  },
+  "allOf": [
+    {
+      "description": "Any OPEN SAFETY_CRITICAL entry in uncertainty_and_conflict_register requires retrieval_projection.decision to be RETRIEVAL_BLOCKED.",
+      "if": {
+        "properties": {
+          "uncertainty_and_conflict_register": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "impact": { "const": "SAFETY_CRITICAL" },
+                "resolution_status": { "const": "OPEN" }
+              },
+              "required": ["impact", "resolution_status"]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "retrieval_projection": {
+            "properties": {
+              "decision": { "const": "RETRIEVAL_BLOCKED" },
+              "projected_query": { "type": "null" }
+            },
+            "required": ["decision", "projected_query"]
+          }
+        }
+      }
+    },
+    {
+      "description": "Any OPEN entry with blocking_severity BLOCK_ALL_RETRIEVAL forces retrieval_projection.decision to RETRIEVAL_BLOCKED.",
+      "if": {
+        "properties": {
+          "uncertainty_and_conflict_register": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "blocking_severity": { "const": "BLOCK_ALL_RETRIEVAL" },
+                "resolution_status": { "const": "OPEN" }
+              },
+              "required": ["blocking_severity", "resolution_status"]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "retrieval_projection": {
+            "properties": {
+              "decision": { "const": "RETRIEVAL_BLOCKED" },
+              "projected_query": { "type": "null" }
+            },
+            "required": ["decision", "projected_query"]
+          }
+        }
+      }
+    },
+    {
+      "description": "RETRIEVAL_ALLOWED requires domain_resolution_status == RESOLVED and zero OPEN blocking items in the register.",
+      "if": {
+        "properties": {
+          "retrieval_projection": {
+            "properties": {
+              "decision": { "const": "RETRIEVAL_ALLOWED" }
+            },
+            "required": ["decision"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain_context": {
+            "properties": {
+              "domain_resolution_status": { "const": "RESOLVED" }
+            },
+            "required": ["domain_resolution_status"]
+          },
+          "uncertainty_and_conflict_register": {
+            "items": {
+              "if": {
+                "properties": {
+                  "resolution_status": { "const": "OPEN" }
+                },
+                "required": ["resolution_status"]
+              },
+              "then": {
+                "properties": {
+                  "blocking_severity": { "const": "NON_BLOCKING" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "SlugId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "UnknownToken": {
+      "type": "string",
+      "const": "UNKNOWN"
+    },
+    "GroundingEnum": {
+      "type": "string",
+      "enum": [
+        "EXPLICIT",
+        "BOUNDED_INFERENCE",
+        "SPECULATIVE",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "MissingKindEnum": {
+      "type": "string",
+      "enum": ["OMITTED_IN_INPUT", "DECLARED_UNKNOWN"]
+    },
+    "ProvenanceOriginEnum": {
+      "type": "string",
+      "enum": [
+        "USER_STATED",
+        "DOMAIN_STANDARD",
+        "CANONICAL_ATLAS",
+        "AGENT_INFERRED",
+        "EXTERNAL_TOOL",
+        "UNKNOWN"
+      ]
+    },
+    "ProvenanceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin"],
+      "properties": {
+        "origin": { "$ref": "#/$defs/ProvenanceOriginEnum" },
+        "source_ref": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "span_note": { "type": "string" }
+      }
+    },
+    "StanceEnum": {
+      "type": "string",
+      "enum": [
+        "ASSERTED_FACT",
+        "ASSUMPTION",
+        "HYPOTHESIS",
+        "CONFLICTING_CLAIM"
+      ]
+    },
+    "VerificationStatusEnum": {
+      "type": "string",
+      "enum": [
+        "NOT_ASSESSED",
+        "EXTERNALLY_VERIFIED",
+        "SCENARIO_VERIFIED",
+        "EMPIRICALLY_VERIFIED",
+        "FALSIFIED",
+        "UNVERIFIED"
+      ]
+    },
+    "EpistemicTuple": {
+      "description": "Orthogonal 5-field epistemic qualification tuple. Numeric confidence floats are strictly forbidden via additionalProperties: false.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grounding",
+        "provenance",
+        "stance",
+        "assumption_refs",
+        "verification_status"
+      ],
+      "properties": {
+        "grounding": { "$ref": "#/$defs/GroundingEnum" },
+        "missing_kind": { "$ref": "#/$defs/MissingKindEnum" },
+        "na_rationale": { "type": "string", "minLength": 5 },
+        "provenance": { "$ref": "#/$defs/ProvenanceRecord" },
+        "stance": { "$ref": "#/$defs/StanceEnum" },
+        "assumption_refs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SlugId" }
+        },
+        "verification_status": { "$ref": "#/$defs/VerificationStatusEnum" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "grounding": { "const": "UNKNOWN" } },
+            "required": ["grounding"]
+          },
+          "then": {
+            "required": ["missing_kind"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "grounding": { "const": "NOT_APPLICABLE" } },
+            "required": ["grounding"]
+          },
+          "then": {
+            "required": ["na_rationale"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provenance": {
+                "properties": { "origin": { "const": "AGENT_INFERRED" } },
+                "required": ["origin"]
+              }
+            },
+            "required": ["provenance"]
+          },
+          "then": {
+            "properties": {
+              "grounding": {
+                "enum": ["BOUNDED_INFERENCE", "SPECULATIVE", "UNKNOWN", "NOT_APPLICABLE"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "QualifiedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "epistemic_tuple"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+      }
+    },
+    "QualifiedRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "epistemic_tuple"],
+      "properties": {
+        "id": { "$ref": "#/$defs/SlugId" },
+        "label": { "type": "string", "minLength": 1 },
+        "parent_domain_ref": { "$ref": "#/$defs/SlugId" },
+        "register_ref": { "$ref": "#/$defs/SlugId" },
+        "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+      }
+    },
+    "RequestIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "original_request",
+        "normalized_summary",
+        "request_source",
+        "request_version",
+        "language",
+        "provenance"
+      ],
+      "properties": {
+        "request_id": { "$ref": "#/$defs/SlugId" },
+        "original_request": { "type": "string", "minLength": 1 },
+        "normalized_summary": { "$ref": "#/$defs/QualifiedText" },
+        "request_source": {
+          "type": "string",
+          "enum": [
+            "HUMAN_PROMPT",
+            "DOCUMENT_EXCERPT",
+            "FOLLOW_UP_REVISION",
+            "AGENT_HANDOFF"
+          ]
+        },
+        "request_version": { "type": "string", "const": "0.1.0" },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]+)*$"
+        },
+        "created_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "provenance": { "$ref": "#/$defs/ProvenanceRecord" }
+      }
+    },
+    "StandPurposeEnum": {
+      "type": "string",
+      "enum": [
+        "EDUCATIONAL_DEMO",
+        "STUDENT_LAB_EXPERIMENT",
+        "RESEARCH_BENCH",
+        "INDUSTRIAL_TESTBED",
+        "HAZARDOUS_FACILITY"
+      ]
+    },
+    "UserLevelEnum": {
+      "type": "string",
+      "enum": [
+        "SECONDARY_SCHOOL",
+        "UNDERGRADUATE",
+        "RESEARCHER",
+        "CERTIFIED_OPERATOR",
+        "ALL_LEVELS"
+      ]
+    },
+    "FourQModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "what_summary",
+        "what_entity_refs",
+        "who_status",
+        "who_actor_refs",
+        "why_objective_refs",
+        "how_mechanism_refs"
+      ],
+      "properties": {
+        "what_summary": { "$ref": "#/$defs/QualifiedText" },
+        "what_entity_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/SlugId" }
+        },
+        "who_status": {
+          "type": "string",
+          "enum": ["RESOLVED", "PARTIAL", "UNKNOWN", "NOT_APPLICABLE_TO_QUERY"]
+        },
+        "who_actor_refs": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": { "$ref": "#/$defs/SlugId" }
+            },
+            { "$ref": "#/$defs/UnknownToken" }
+          ]
+        },
+        "candidate_user_level": {
+          "type": "string",
+          "enum": [
+            "SECONDARY_SCHOOL",
+            "UNDERGRADUATE",
+            "RESEARCHER",
+            "CERTIFIED_OPERATOR",
+            "ALL_LEVELS",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "why_objective_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/SlugId" }
+        },
+        "candidate_stand_purpose": {
+          "type": "string",
+          "enum": [
+            "EDUCATIONAL_DEMO",
+            "STUDENT_LAB_EXPERIMENT",
+            "RESEARCH_BENCH",
+            "INDUSTRIAL_TESTBED",
+            "HAZARDOUS_FACILITY",
+            "UNKNOWN",
+            "OUT_OF_SCOPE"
+          ]
+        },
+        "how_mechanism_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/SlugId" }
+        },
+        "selected_methods": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "who_status": { "const": "RESOLVED" } },
+            "required": ["who_status"]
+          },
+          "then": {
+            "properties": {
+              "who_actor_refs": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "who_status": { "const": "UNKNOWN" } },
+            "required": ["who_status"]
+          },
+          "then": {
+            "properties": {
+              "who_actor_refs": {
+                "oneOf": [
+                  { "type": "array", "maxItems": 0 },
+                  { "const": "UNKNOWN" }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ApplicationDomainEnum": {
+      "type": "string",
+      "enum": [
+        "EDUCATIONAL_STAND",
+        "STUDENT_LAB_BENCH",
+        "RESEARCH_LABORATORY",
+        "EXPERIMENTAL_INSTALLATION",
+        "INDUSTRIAL_EQUIPMENT",
+        "SIMULATION_ENVIRONMENT",
+        "UNKNOWN",
+        "OUT_OF_SCOPE"
+      ]
+    },
+    "HazardTierEnum": {
+      "type": "string",
+      "enum": ["NONE", "STANDARD", "INTERLOCKED", "HAZARD_RATED", "UNKNOWN"]
+    },
+    "DomainIntersectionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intersection_id",
+        "source_domain",
+        "target_domain",
+        "relation_type",
+        "shared_variables",
+        "conflict_risk",
+        "epistemic_tuple"
+      ],
+      "properties": {
+        "intersection_id": { "$ref": "#/$defs/SlugId" },
+        "source_domain": { "$ref": "#/$defs/SlugId" },
+        "target_domain": { "$ref": "#/$defs/SlugId" },
+        "relation_type": {
+          "description": "Strictly the 4 ECL domain intersection relation types. Atlas UI relations (USES, COMPOSES_WITH, etc.) and analytical relations are forbidden here.",
+          "type": "string",
+          "enum": [
+            "hierarchical_containment",
+            "interdisciplinary_intersection",
+            "methodological_dependency",
+            "application_binding"
+          ]
+        },
+        "shared_variables": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "conflict_risk": {
+          "type": "string",
+          "enum": ["NONE", "LOW", "MODERATE", "HIGH", "SAFETY_CRITICAL", "UNKNOWN"]
+        },
+        "notes": { "type": "string" },
+        "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+      }
+    },
+    "DomainKnowledgeProfileReq": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain_id",
+        "registry_profile_id",
+        "overall_coverage",
+        "facet_coverage"
+      ],
+      "properties": {
+        "domain_id": { "$ref": "#/$defs/SlugId" },
+        "registry_profile_id": {
+          "oneOf": [
+            { "$ref": "#/$defs/SlugId" },
+            { "type": "null" }
+          ]
+        },
+        "overall_coverage": {
+          "type": "string",
+          "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "UNKNOWN"]
+        },
+        "facet_coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "domain_concepts",
+            "domain_relations",
+            "laws_theorems",
+            "invariants",
+            "accepted_methods",
+            "domain_constraints",
+            "validation_verification_methods",
+            "measurement_uncertainty",
+            "safety_profile",
+            "evidence_requirements"
+          ],
+          "properties": {
+            "domain_concepts": { "$ref": "#/$defs/FacetStatusEnum" },
+            "domain_relations": { "$ref": "#/$defs/FacetStatusEnum" },
+            "laws_theorems": { "$ref": "#/$defs/FacetStatusEnum" },
+            "invariants": { "$ref": "#/$defs/FacetStatusEnum" },
+            "accepted_methods": { "$ref": "#/$defs/FacetStatusEnum" },
+            "domain_constraints": { "$ref": "#/$defs/FacetStatusEnum" },
+            "validation_verification_methods": { "$ref": "#/$defs/FacetStatusEnum" },
+            "measurement_uncertainty": { "$ref": "#/$defs/FacetStatusEnum" },
+            "safety_profile": { "$ref": "#/$defs/FacetStatusEnum" },
+            "evidence_requirements": { "$ref": "#/$defs/FacetStatusEnum" }
+          }
+        },
+        "register_refs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SlugId" }
+        }
+      }
+    },
+    "FacetStatusEnum": {
+      "type": "string",
+      "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "UNKNOWN", "NOT_APPLICABLE"]
+    },
+    "DomainContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scientific_disciplines",
+        "primary_domain",
+        "secondary_domains",
+        "application_domain",
+        "regulatory_context",
+        "domain_intersections",
+        "domain_knowledge_requirements",
+        "domain_resolution_status",
+        "unresolved_domain_questions"
+      ],
+      "properties": {
+        "scientific_disciplines": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/QualifiedRef" }
+        },
+        "primary_domain": { "$ref": "#/$defs/QualifiedRef" },
+        "secondary_domains": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/QualifiedRef" }
+        },
+        "subdomains": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/QualifiedRef" }
+        },
+        "application_domain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "epistemic_tuple"],
+          "properties": {
+            "value": { "$ref": "#/$defs/ApplicationDomainEnum" },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        },
+        "regulatory_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["hazard_tier", "standard_refs", "compliance_status", "epistemic_tuple"],
+          "properties": {
+            "hazard_tier": { "$ref": "#/$defs/HazardTierEnum" },
+            "standard_refs": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "compliance_status": {
+              "description": "Domain classification alone cannot establish compliance.",
+              "type": "string",
+              "enum": ["UNVERIFIED", "NOT_APPLICABLE", "UNKNOWN"]
+            },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        },
+        "domain_intersections": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/DomainIntersectionRecord" }
+        },
+        "domain_knowledge_requirements": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/DomainKnowledgeProfileReq" }
+        },
+        "domain_resolution_status": {
+          "type": "string",
+          "enum": ["RESOLVED", "PARTIALLY_RESOLVED", "AMBIGUOUS", "UNRESOLVED"]
+        },
+        "unresolved_domain_questions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SlugId" }
+        }
+      },
+      "allOf": [
+        {
+          "description": "If primary_domain is UNKNOWN, domain_resolution_status cannot be RESOLVED.",
+          "if": {
+            "properties": {
+              "primary_domain": {
+                "properties": { "id": { "const": "UNKNOWN" } },
+                "required": ["id"]
+              }
+            },
+            "required": ["primary_domain"]
+          },
+          "then": {
+            "properties": {
+              "domain_resolution_status": {
+                "enum": ["AMBIGUOUS", "UNRESOLVED"]
+              }
+            }
+          }
+        },
+        {
+          "description": "When secondary_domains is non-empty, domain_intersections must explicitly model at least one cross-domain link.",
+          "if": {
+            "properties": {
+              "secondary_domains": { "minItems": 1 }
+            },
+            "required": ["secondary_domains"]
+          },
+          "then": {
+            "properties": {
+              "domain_intersections": { "minItems": 1 }
+            }
+          }
+        },
+        {
+          "description": "When domain_resolution_status is AMBIGUOUS or UNRESOLVED, unresolved_domain_questions must be non-empty.",
+          "if": {
+            "properties": {
+              "domain_resolution_status": { "enum": ["AMBIGUOUS", "UNRESOLVED"] }
+            },
+            "required": ["domain_resolution_status"]
+          },
+          "then": {
+            "properties": {
+              "unresolved_domain_questions": { "minItems": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "ContextScalarOrUnknown": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "epistemic_tuple"],
+          "properties": {
+            "value": {
+              "type": ["number", "string", "boolean"],
+              "not": { "enum": ["UNKNOWN", "NOT_APPLICABLE"] }
+            },
+            "unit": { "type": "string" },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "epistemic_tuple"],
+          "properties": {
+            "value": { "enum": ["UNKNOWN", "NOT_APPLICABLE"] },
+            "register_ref": { "$ref": "#/$defs/SlugId" },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        }
+      ]
+    },
+    "ContextDimensionStatus": {
+      "type": "string",
+      "enum": ["SPECIFIED", "PARTIAL", "UNKNOWN", "NOT_APPLICABLE"]
+    },
+    "ContextEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temporal_and_realtime",
+        "spatial_and_environmental",
+        "safety_and_regulatory",
+        "reversibility",
+        "operational_conditions"
+      ],
+      "properties": {
+        "temporal_and_realtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["context_id", "status", "epistemic_tuple"],
+          "properties": {
+            "context_id": { "$ref": "#/$defs/SlugId" },
+            "status": { "$ref": "#/$defs/ContextDimensionStatus" },
+            "phases": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "sampling_rate_hz": { "$ref": "#/$defs/ContextScalarOrUnknown" },
+            "estop_latency_ms": { "$ref": "#/$defs/ContextScalarOrUnknown" },
+            "drift_horizon": { "$ref": "#/$defs/ContextScalarOrUnknown" },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        },
+        "spatial_and_environmental": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["context_id", "status", "screens_count", "epistemic_tuple"],
+          "properties": {
+            "context_id": { "$ref": "#/$defs/SlugId" },
+            "status": { "$ref": "#/$defs/ContextDimensionStatus" },
+            "screens_count": {
+              "oneOf": [
+                { "type": "integer", "minimum": 1 },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["value", "epistemic_tuple"],
+                  "properties": {
+                    "value": { "enum": ["UNKNOWN", "NOT_APPLICABLE"] },
+                    "register_ref": { "$ref": "#/$defs/SlugId" },
+                    "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+                  }
+                }
+              ]
+            },
+            "ambient_conditions": { "type": "string" },
+            "ergonomics": { "type": "string" },
+            "bus_topology": { "type": "string" },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        },
+        "safety_and_regulatory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["context_id", "status", "hazard_tier", "peripherals", "standard_refs", "epistemic_tuple"],
+          "properties": {
+            "context_id": { "$ref": "#/$defs/SlugId" },
+            "status": { "$ref": "#/$defs/ContextDimensionStatus" },
+            "hazard_tier": { "$ref": "#/$defs/HazardTierEnum" },
+            "peripherals": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "standard_refs": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        },
+        "reversibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["context_id", "mode", "epistemic_tuple"],
+          "properties": {
+            "context_id": { "$ref": "#/$defs/SlugId" },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "REVERSIBLE_SANDBOX",
+                "IRREVERSIBLE_PHYSICAL",
+                "MIXED",
+                "UNKNOWN",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "notes": { "type": "string" },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        },
+        "operational_conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["context_id", "status", "epistemic_tuple"],
+          "properties": {
+            "context_id": { "$ref": "#/$defs/SlugId" },
+            "status": { "$ref": "#/$defs/ContextDimensionStatus" },
+            "ambient_bounds": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "preconditions": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "valid_regime_notes": { "type": "string" },
+            "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+          }
+        }
+      }
+    },
+    "DomainConceptRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["concept_id", "concept_type", "label", "epistemic_tuple"],
+      "properties": {
+        "concept_id": { "$ref": "#/$defs/SlugId" },
+        "concept_type": {
+          "type": "string",
+          "enum": [
+            "Object",
+            "Subject",
+            "Property",
+            "State",
+            "Action",
+            "Mechanism",
+            "Purpose",
+            "Constraint",
+            "Decision"
+          ]
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "domain_term_ref": { "$ref": "#/$defs/SlugId" },
+        "user_level": { "$ref": "#/$defs/UserLevelEnum" },
+        "stand_purpose": { "$ref": "#/$defs/StandPurposeEnum" },
+        "is_numeric": { "type": "boolean" },
+        "unit": { "type": "string", "minLength": 1 },
+        "value_state": { "type": "string" },
+        "origin_kind": {
+          "type": "string",
+          "enum": [
+            "CONTEXT_ENVELOPE",
+            "DOMAIN_LAW",
+            "UNIVERSAL_PRINCIPLE",
+            "USER_STATED",
+            "SAFETY_POLICY",
+            "CONFLICTING_CLAIM"
+          ]
+        },
+        "origin_context_ref": { "$ref": "#/$defs/SlugId" },
+        "origin_law_ref": { "$ref": "#/$defs/SlugId" },
+        "is_hard_constraint": { "type": "boolean" },
+        "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "concept_type": { "const": "Property" },
+              "is_numeric": { "const": true }
+            },
+            "required": ["concept_type", "is_numeric"]
+          },
+          "then": {
+            "required": ["unit"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "concept_type": { "const": "Constraint" },
+              "origin_kind": { "const": "CONTEXT_ENVELOPE" }
+            },
+            "required": ["concept_type", "origin_kind"]
+          },
+          "then": {
+            "required": ["origin_context_ref"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "concept_type": { "const": "Constraint" },
+              "origin_kind": { "const": "DOMAIN_LAW" }
+            },
+            "required": ["concept_type", "origin_kind"]
+          },
+          "then": {
+            "required": ["origin_law_ref"]
+          }
+        }
+      ]
+    },
+    "AnalyticalRelationRecord": {
+      "description": "Strictly the 12 ECL pre-retrieval analytical relations. UNRESOLVED_DEPENDENCY and DEPENDS_ON are excluded (UNRESOLVED_DEPENDENCY belongs in uncertainty_and_conflict_register).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_id",
+        "relation_type",
+        "source_ref",
+        "target_ref",
+        "direction",
+        "epistemic_tuple"
+      ],
+      "properties": {
+        "relation_id": { "$ref": "#/$defs/SlugId" },
+        "relation_type": {
+          "type": "string",
+          "enum": [
+            "PART_OF",
+            "HAS_PROPERTY",
+            "REQUIRES",
+            "CONSTRAINS",
+            "CAUSES",
+            "TRANSFORMS",
+            "PRODUCES",
+            "DERIVED_FROM",
+            "MEASURES",
+            "REPRESENTS",
+            "COMPARES_WITH",
+            "VERIFIED_BY"
+          ]
+        },
+        "source_ref": { "$ref": "#/$defs/SlugId" },
+        "target_ref": { "$ref": "#/$defs/SlugId" },
+        "direction": {
+          "type": "string",
+          "enum": ["DIRECTED", "BIDIRECTIONAL"]
+        },
+        "derivation_kind": {
+          "type": "string",
+          "enum": ["MATHEMATICAL", "FUNCTIONAL", "NORMATIVE_LAW_DERIVATION"]
+        },
+        "comparison_role": {
+          "type": "string",
+          "enum": ["peer", "against_locked_baseline"]
+        },
+        "scale_basis_disclosed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "epistemic_tuple": { "$ref": "#/$defs/EpistemicTuple" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "relation_type": { "const": "DERIVED_FROM" } },
+            "required": ["relation_type"]
+          },
+          "then": {
+            "required": ["derivation_kind"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "relation_type": { "const": "COMPARES_WITH" } },
+            "required": ["relation_type"]
+          },
+          "then": {
+            "required": ["comparison_role"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "relation_type": { "const": "REPRESENTS" } },
+            "required": ["relation_type"]
+          },
+          "then": {
+            "required": ["scale_basis_disclosed"]
+          }
+        }
+      ]
+    },
+    "RegisterEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry_id",
+        "affected_ref",
+        "problem_type",
+        "description",
+        "sources",
+        "impact",
+        "resolution_status",
+        "blocking_severity",
+        "required_resolution_action"
+      ],
+      "properties": {
+        "entry_id": { "$ref": "#/$defs/SlugId" },
+        "affected_ref": { "type": "string", "minLength": 1 },
+        "problem_type": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN_VALUE",
+            "MISSING_INFORMATION",
+            "NOT_APPLICABLE_SCOPE",
+            "AMBIGUITY",
+            "CONTRADICTION",
+            "UNRESOLVED_DEPENDENCY",
+            "INSUFFICIENT_DOMAIN_KNOWLEDGE",
+            "UNAVAILABLE_EVIDENCE",
+            "UNRESOLVED_DOMAIN_CLASSIFICATION"
+          ]
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ProvenanceRecord" }
+        },
+        "impact": {
+          "type": "string",
+          "enum": [
+            "SAFETY_CRITICAL",
+            "DOMAIN_CORRECTNESS",
+            "ROLE_GATING",
+            "LAYOUT_ONLY",
+            "INFORMATIONAL"
+          ]
+        },
+        "resolution_status": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "CLARIFICATION_REQUESTED",
+            "RESOLVED_BY_USER",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "blocking_severity": {
+          "type": "string",
+          "enum": [
+            "BLOCK_ALL_RETRIEVAL",
+            "BLOCK_SPECIALIZED_OR_ROLE_GATED",
+            "WARN_ONLY",
+            "NON_BLOCKING"
+          ]
+        },
+        "required_resolution_action": { "type": "string", "minLength": 1 },
+        "source_ref": { "$ref": "#/$defs/SlugId" },
+        "target_ref": { "$ref": "#/$defs/SlugId" },
+        "candidate_relation_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "problem_type": { "const": "UNRESOLVED_DEPENDENCY" }
+            },
+            "required": ["problem_type"]
+          },
+          "then": {
+            "required": ["source_ref", "target_ref", "candidate_relation_types"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "impact": { "const": "SAFETY_CRITICAL" },
+              "resolution_status": { "const": "OPEN" }
+            },
+            "required": ["impact", "resolution_status"]
+          },
+          "then": {
+            "properties": {
+              "blocking_severity": { "const": "BLOCK_ALL_RETRIEVAL" }
+            }
+          }
+        }
+      ]
+    },
+    "CapabilityNormalizationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_phrase",
+        "normalized_tag",
+        "mapping_status",
+        "mapping_provenance"
+      ],
+      "properties": {
+        "raw_phrase": { "type": "string", "minLength": 1 },
+        "normalized_tag": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+            { "type": "null" }
+          ]
+        },
+        "mapping_status": {
+          "type": "string",
+          "enum": [
+            "EXACT_MATCH",
+            "CONTROLLED_ALIAS",
+            "INFERRED_DECOMPOSITION",
+            "AMBIGUOUS",
+            "UNRESOLVED_CAPABILITY",
+            "OUT_OF_ATLAS_SCOPE"
+          ]
+        },
+        "mapping_provenance": { "type": "string", "minLength": 1 },
+        "ambiguity_candidates": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "unsupported_reason": { "type": "string", "minLength": 5 }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "mapping_status": { "const": "AMBIGUOUS" } },
+            "required": ["mapping_status"]
+          },
+          "then": {
+            "required": ["ambiguity_candidates"],
+            "properties": {
+              "normalized_tag": { "type": "null" },
+              "ambiguity_candidates": { "minItems": 2 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mapping_status": {
+                "enum": ["UNRESOLVED_CAPABILITY", "OUT_OF_ATLAS_SCOPE"]
+              }
+            },
+            "required": ["mapping_status"]
+          },
+          "then": {
+            "required": ["unsupported_reason"],
+            "properties": {
+              "normalized_tag": { "type": "null" }
+            }
+          }
+        }
+      ]
+    },
+    "StandRequirementQueryProjection": {
+      "description": "Exact structural mirror of StandRequirementQuery in src/atlas/types.ts (lines 159-169) without modifying runtime types.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standName",
+        "purpose",
+        "userLevel",
+        "requiredCapabilities",
+        "screensCount",
+        "peripherals",
+        "hardConstraints",
+        "accessibilityNeeds",
+        "optionalPreferences"
+      ],
+      "properties": {
+        "standName": { "type": "string", "minLength": 1 },
+        "purpose": { "$ref": "#/$defs/StandPurposeEnum" },
+        "userLevel": { "$ref": "#/$defs/UserLevelEnum" },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "screensCount": { "type": "integer", "minimum": 1 },
+        "peripherals": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "hardConstraints": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "accessibilityNeeds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "optionalPreferences": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "BlockedAspectRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_ref", "reason", "register_ref"],
+      "properties": {
+        "item_ref": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "register_ref": { "$ref": "#/$defs/SlugId" }
+      }
+    },
+    "RetrievalProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "projected_query",
+        "capability_probe_tags",
+        "capability_normalizations",
+        "blocked_aspects",
+        "projection_warnings"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "RETRIEVAL_ALLOWED",
+            "RETRIEVAL_ALLOWED_WITH_WARNINGS",
+            "PARTIAL_RETRIEVAL_ONLY",
+            "RETRIEVAL_BLOCKED"
+          ]
+        },
+        "projected_query": {
+          "oneOf": [
+            { "$ref": "#/$defs/StandRequirementQueryProjection" },
+            { "type": "null" }
+          ]
+        },
+        "capability_probe_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "capability_normalizations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CapabilityNormalizationRecord" }
+        },
+        "blocked_aspects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/BlockedAspectRecord" }
+        },
+        "projection_warnings": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "explicit_limitations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "decision": { "const": "RETRIEVAL_BLOCKED" } },
+            "required": ["decision"]
+          },
+          "then": {
+            "properties": {
+              "projected_query": { "type": "null" },
+              "capability_probe_tags": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "decision": { "const": "RETRIEVAL_ALLOWED" } },
+            "required": ["decision"]
+          },
+          "then": {
+            "properties": {
+              "projected_query": { "type": "object" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "decision": { "const": "PARTIAL_RETRIEVAL_ONLY" } },
+            "required": ["decision"]
+          },
+          "then": {
+            "properties": {
+              "blocked_aspects": { "minItems": 1 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

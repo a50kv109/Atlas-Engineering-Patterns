@@ -1,0 +1,267 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "INVALID FIXTURE 06: Uses Atlas UI relation USES in domain_intersections and leaks UNRESOLVED_DEPENDENCY into analytical_relations."
+  },
+  "request_identity": {
+    "request_id": "req-err-06",
+    "original_request": "Build a vibration stand combining mechanics and signal processing.",
+    "normalized_summary": {
+      "text": "Vibration stand combining mechanics and signal processing.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "provenance": { "origin": "USER_STATED", "source_ref": "err-06" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Beam and accelerometer.",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-beam", "obj-accel"],
+    "who_status": "UNKNOWN",
+    "who_actor_refs": [],
+    "why_objective_refs": ["pur-vib"],
+    "how_mechanism_refs": ["mech-fft"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-physics",
+        "label": "Physics",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "err-06" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-classical-mechanics",
+      "label": "Classical Mechanics",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [
+      {
+        "id": "dom-signal-processing",
+        "label": "Signal Processing",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "err-06" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "application_domain": {
+      "value": "RESEARCH_LABORATORY",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "STANDARD",
+      "standard_refs": [],
+      "compliance_status": "UNVERIFIED",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "domain_intersections": [
+      {
+        "intersection_id": "dint-bad",
+        "source_domain": "dom-classical-mechanics",
+        "target_domain": "dom-signal-processing",
+        "relation_type": "USES",
+        "shared_variables": ["freq_hz"],
+        "conflict_risk": "LOW",
+        "epistemic_tuple": {
+          "grounding": "BOUNDED_INFERENCE",
+          "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-06" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-classical-mechanics",
+        "registry_profile_id": "dkp-mechanics-v0.1",
+        "overall_coverage": "AVAILABLE",
+        "facet_coverage": {
+          "domain_concepts": "AVAILABLE",
+          "domain_relations": "AVAILABLE",
+          "laws_theorems": "AVAILABLE",
+          "invariants": "AVAILABLE",
+          "accepted_methods": "AVAILABLE",
+          "domain_constraints": "AVAILABLE",
+          "validation_verification_methods": "AVAILABLE",
+          "measurement_uncertainty": "AVAILABLE",
+          "safety_profile": "AVAILABLE",
+          "evidence_requirements": "AVAILABLE"
+        }
+      }
+    ],
+    "domain_resolution_status": "RESOLVED",
+    "unresolved_domain_questions": []
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-t",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-s",
+      "status": "UNKNOWN",
+      "screens_count": {
+        "value": "UNKNOWN",
+        "epistemic_tuple": {
+          "grounding": "UNKNOWN",
+          "missing_kind": "OMITTED_IN_INPUT",
+          "provenance": { "origin": "UNKNOWN", "source_ref": null },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-saf",
+      "status": "SPECIFIED",
+      "hazard_tier": "STANDARD",
+      "peripherals": [],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev",
+      "mode": "REVERSIBLE_SANDBOX",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "obj-beam",
+      "concept_type": "Object",
+      "label": "Beam",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "obj-accel",
+      "concept_type": "Object",
+      "label": "Accelerometer",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-06" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [
+    {
+      "relation_id": "rel-bad",
+      "relation_type": "UNRESOLVED_DEPENDENCY",
+      "source_ref": "obj-beam",
+      "target_ref": "obj-accel",
+      "direction": "DIRECTED",
+      "epistemic_tuple": {
+        "grounding": "SPECULATIVE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-06" },
+        "stance": "HYPOTHESIS",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "uncertainty_and_conflict_register": [],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_ALLOWED_WITH_WARNINGS",
+    "projected_query": null,
+    "capability_probe_tags": ["waterfall"],
+    "capability_normalizations": [],
+    "blocked_aspects": [],
+    "projection_warnings": []
+  }
+}

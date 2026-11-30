@@ -1,0 +1,260 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "SEMANTIC-BOUNDARY INVALID FIXTURE 07: Structurally VALID under PROBLEM_DECOMPOSITION_SCHEMA_V0_1.json, but SEMANTICALLY INVALID under Layer B cross-reference checks: (1) who_actor_refs points to an Object (obj-oscilloscope) instead of a Subject; (2) projected_query.hardConstraints promotes a SPECULATIVE constraint."
+  },
+  "request_identity": {
+    "request_id": "req-err-07-semantic-boundary",
+    "original_request": "Build a 1-screen undergraduate telemetry stand using an oscilloscope.",
+    "normalized_summary": {
+      "text": "1-screen undergraduate telemetry stand with oscilloscope.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-err-07-semantic-boundary" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "provenance": { "origin": "USER_STATED", "source_ref": "err-07" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Oscilloscope telemetry traces.",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-oscilloscope"],
+    "who_status": "RESOLVED",
+    "who_actor_refs": ["obj-oscilloscope"],
+    "candidate_user_level": "UNDERGRADUATE",
+    "why_objective_refs": ["pur-lab-telemetry"],
+    "candidate_stand_purpose": "STUDENT_LAB_EXPERIMENT",
+    "how_mechanism_refs": ["mech-telemetry-view"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-physics",
+        "label": "Physics",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "err-07" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-measurement-science",
+      "label": "Measurement Science",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [],
+    "application_domain": {
+      "value": "STUDENT_LAB_BENCH",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "NONE",
+      "standard_refs": [],
+      "compliance_status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Software bench demonstration.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "domain_intersections": [],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-measurement-science",
+        "registry_profile_id": "dkp-measurement-science-v0.1",
+        "overall_coverage": "AVAILABLE",
+        "facet_coverage": {
+          "domain_concepts": "AVAILABLE",
+          "domain_relations": "AVAILABLE",
+          "laws_theorems": "AVAILABLE",
+          "invariants": "AVAILABLE",
+          "accepted_methods": "AVAILABLE",
+          "domain_constraints": "AVAILABLE",
+          "validation_verification_methods": "AVAILABLE",
+          "measurement_uncertainty": "AVAILABLE",
+          "safety_profile": "NOT_APPLICABLE",
+          "evidence_requirements": "AVAILABLE"
+        }
+      }
+    ],
+    "domain_resolution_status": "RESOLVED",
+    "unresolved_domain_questions": []
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-t-7",
+      "status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Passive display only.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-s-7",
+      "status": "SPECIFIED",
+      "screens_count": 1,
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-saf-7",
+      "status": "SPECIFIED",
+      "hazard_tier": "NONE",
+      "peripherals": [],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev-7",
+      "mode": "REVERSIBLE_SANDBOX",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op-7",
+      "status": "NOT_APPLICABLE",
+      "epistemic_tuple": {
+        "grounding": "NOT_APPLICABLE",
+        "na_rationale": "Standard bench lab.",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "obj-oscilloscope",
+      "concept_type": "Object",
+      "label": "Oscilloscope Device (Passive Object mistakenly placed in who_actor_refs)",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "pur-lab-telemetry",
+      "concept_type": "Purpose",
+      "label": "Student telemetry inspection",
+      "stand_purpose": "STUDENT_LAB_EXPERIMENT",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "mech-telemetry-view",
+      "concept_type": "Mechanism",
+      "label": "Telemetry trace viewer",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-07" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "con-speculative-limit",
+      "concept_type": "Constraint",
+      "label": "Must sample at >= 500 MHz (speculative ungrounded guess)",
+      "origin_kind": "USER_STATED",
+      "is_hard_constraint": true,
+      "epistemic_tuple": {
+        "grounding": "SPECULATIVE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-07" },
+        "stance": "HYPOTHESIS",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [],
+  "uncertainty_and_conflict_register": [],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_ALLOWED",
+    "projected_query": {
+      "standName": "Undergraduate Oscilloscope Stand",
+      "purpose": "STUDENT_LAB_EXPERIMENT",
+      "userLevel": "UNDERGRADUATE",
+      "requiredCapabilities": ["telemetry"],
+      "screensCount": 1,
+      "peripherals": [],
+      "hardConstraints": ["Must sample at >= 500 MHz (speculative ungrounded guess)"],
+      "accessibilityNeeds": [],
+      "optionalPreferences": []
+    },
+    "capability_probe_tags": ["telemetry"],
+    "capability_normalizations": [
+      {
+        "raw_phrase": "telemetry",
+        "normalized_tag": "telemetry",
+        "mapping_status": "EXACT_MATCH",
+        "mapping_provenance": "canonical-tag-exact:canonicalData.ts"
+      }
+    ],
+    "blocked_aspects": [],
+    "projection_warnings": []
+  }
+}

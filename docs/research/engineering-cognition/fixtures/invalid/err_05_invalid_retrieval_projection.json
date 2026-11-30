@@ -1,0 +1,236 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "INVALID FIXTURE 05: RETRIEVAL_BLOCKED emits a non-null projected_query with screensCount: 0 and invalid StandPurpose."
+  },
+  "request_identity": {
+    "request_id": "req-err-05",
+    "original_request": "Build an autoclave control interface without safety timing specs.",
+    "normalized_summary": {
+      "text": "Autoclave interface missing safety timing.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-err-05" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "provenance": { "origin": "USER_STATED", "source_ref": "err-05" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Autoclave controller",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-05" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-autoclave"],
+    "who_status": "UNKNOWN",
+    "who_actor_refs": [],
+    "why_objective_refs": ["pur-autoclave"],
+    "how_mechanism_refs": ["mech-autoclave"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-engineering",
+        "label": "Engineering Sciences",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "err-05" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-thermodynamics",
+      "label": "Thermodynamics",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-05" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [],
+    "application_domain": {
+      "value": "INDUSTRIAL_EQUIPMENT",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-05" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "HAZARD_RATED",
+      "standard_refs": [],
+      "compliance_status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "domain_intersections": [],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-thermodynamics",
+        "registry_profile_id": null,
+        "overall_coverage": "UNAVAILABLE",
+        "facet_coverage": {
+          "domain_concepts": "UNAVAILABLE",
+          "domain_relations": "UNAVAILABLE",
+          "laws_theorems": "UNAVAILABLE",
+          "invariants": "UNAVAILABLE",
+          "accepted_methods": "UNAVAILABLE",
+          "domain_constraints": "UNAVAILABLE",
+          "validation_verification_methods": "UNAVAILABLE",
+          "measurement_uncertainty": "UNAVAILABLE",
+          "safety_profile": "UNAVAILABLE",
+          "evidence_requirements": "UNAVAILABLE"
+        }
+      }
+    ],
+    "domain_resolution_status": "PARTIALLY_RESOLVED",
+    "unresolved_domain_questions": ["reg-err5"]
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-t",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-s",
+      "status": "UNKNOWN",
+      "screens_count": {
+        "value": "UNKNOWN",
+        "epistemic_tuple": {
+          "grounding": "UNKNOWN",
+          "missing_kind": "OMITTED_IN_INPUT",
+          "provenance": { "origin": "UNKNOWN", "source_ref": null },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-saf",
+      "status": "UNKNOWN",
+      "hazard_tier": "HAZARD_RATED",
+      "peripherals": [],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev",
+      "mode": "IRREVERSIBLE_PHYSICAL",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "err-05" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "obj-autoclave",
+      "concept_type": "Object",
+      "label": "Autoclave",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "err-05" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [],
+  "uncertainty_and_conflict_register": [
+    {
+      "entry_id": "reg-err5",
+      "affected_ref": "context_envelope.temporal_and_realtime.estop_latency_ms",
+      "problem_type": "MISSING_INFORMATION",
+      "description": "Missing E-stop latency.",
+      "sources": [{ "origin": "UNKNOWN", "source_ref": null }],
+      "impact": "SAFETY_CRITICAL",
+      "resolution_status": "OPEN",
+      "blocking_severity": "BLOCK_ALL_RETRIEVAL",
+      "required_resolution_action": "Supply latency."
+    }
+  ],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_BLOCKED",
+    "projected_query": {
+      "standName": "Silent Default Autoclave",
+      "purpose": "GENERAL_PLANT",
+      "userLevel": "RESEARCHER",
+      "requiredCapabilities": ["e-stop"],
+      "screensCount": 0,
+      "peripherals": [],
+      "hardConstraints": [],
+      "accessibilityNeeds": [],
+      "optionalPreferences": []
+    },
+    "capability_probe_tags": ["e-stop"],
+    "capability_normalizations": [],
+    "blocked_aspects": [],
+    "projection_warnings": []
+  }
+}

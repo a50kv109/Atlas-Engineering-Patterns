@@ -1,0 +1,378 @@
+{
+  "schema_metadata": {
+    "contract_id": "ecl-contract-problem-decomposition-spec",
+    "contract_version": "0.1.0",
+    "epistemic_baseline": "PROPOSED",
+    "validation_note": "Scenario F analytical fixture: safety-critical autoclave blocked due to missing E-stop latency and standards."
+  },
+  "request_identity": {
+    "request_id": "req-scenario-f-autoclave",
+    "original_request": "We need a control interface for an industrial pressurized autoclave reactor with motorized relief valves and emergency shutdown, operated by certified operators.",
+    "normalized_summary": {
+      "text": "Control interface for industrial pressurized autoclave reactor with motorized relief valves, emergency shutdown, and certified operator authority.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "req-scenario-f-autoclave" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "request_source": "HUMAN_PROMPT",
+    "request_version": "0.1.0",
+    "language": "en",
+    "created_at": null,
+    "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" }
+  },
+  "four_q_model": {
+    "what_summary": {
+      "text": "Pressurized autoclave reactor, motorized relief valves, emergency shutdown hardware, pressure/temperature sensors.",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "what_entity_refs": ["obj-autoclave", "obj-relief-valve"],
+    "who_status": "RESOLVED",
+    "who_actor_refs": ["subj-certified-op"],
+    "candidate_user_level": "CERTIFIED_OPERATOR",
+    "why_objective_refs": ["pur-autoclave-control"],
+    "candidate_stand_purpose": "HAZARDOUS_FACILITY",
+    "how_mechanism_refs": ["mech-interlocked-shutdown"],
+    "selected_methods": ["Safety Interlock Gating"]
+  },
+  "domain_context": {
+    "scientific_disciplines": [
+      {
+        "id": "disc-engineering-sciences",
+        "label": "Engineering Sciences",
+        "epistemic_tuple": {
+          "grounding": "EXPLICIT",
+          "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "primary_domain": {
+      "id": "dom-thermodynamics",
+      "label": "Thermodynamics",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "secondary_domains": [
+      {
+        "id": "dom-process-safety",
+        "label": "Process Safety Engineering",
+        "epistemic_tuple": {
+          "grounding": "BOUNDED_INFERENCE",
+          "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-f" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "application_domain": {
+      "value": "INDUSTRIAL_EQUIPMENT",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "regulatory_context": {
+      "hazard_tier": "HAZARD_RATED",
+      "standard_refs": [],
+      "compliance_status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "UNVERIFIED"
+      }
+    },
+    "domain_intersections": [
+      {
+        "intersection_id": "dint-f1",
+        "source_domain": "dom-thermodynamics",
+        "target_domain": "dom-process-safety",
+        "relation_type": "application_binding",
+        "shared_variables": ["vessel_pressure_bar", "relief_valve_response_ms"],
+        "conflict_risk": "SAFETY_CRITICAL",
+        "epistemic_tuple": {
+          "grounding": "BOUNDED_INFERENCE",
+          "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-f" },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      }
+    ],
+    "domain_knowledge_requirements": [
+      {
+        "domain_id": "dom-process-safety",
+        "registry_profile_id": null,
+        "overall_coverage": "UNAVAILABLE",
+        "facet_coverage": {
+          "domain_concepts": "PARTIAL",
+          "domain_relations": "UNAVAILABLE",
+          "laws_theorems": "UNAVAILABLE",
+          "invariants": "UNAVAILABLE",
+          "accepted_methods": "UNAVAILABLE",
+          "domain_constraints": "UNAVAILABLE",
+          "validation_verification_methods": "UNAVAILABLE",
+          "measurement_uncertainty": "UNAVAILABLE",
+          "safety_profile": "UNAVAILABLE",
+          "evidence_requirements": "UNAVAILABLE"
+        },
+        "register_refs": ["reg-F2"]
+      }
+    ],
+    "domain_resolution_status": "PARTIALLY_RESOLVED",
+    "unresolved_domain_questions": ["reg-F2"]
+  },
+  "context_envelope": {
+    "temporal_and_realtime": {
+      "context_id": "ctx-temporal-f",
+      "status": "UNKNOWN",
+      "estop_latency_ms": {
+        "value": "UNKNOWN",
+        "register_ref": "reg-F1",
+        "epistemic_tuple": {
+          "grounding": "UNKNOWN",
+          "missing_kind": "OMITTED_IN_INPUT",
+          "provenance": { "origin": "UNKNOWN", "source_ref": null },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "spatial_and_environmental": {
+      "context_id": "ctx-spatial-f",
+      "status": "UNKNOWN",
+      "screens_count": {
+        "value": "UNKNOWN",
+        "register_ref": "reg-F1",
+        "epistemic_tuple": {
+          "grounding": "UNKNOWN",
+          "missing_kind": "OMITTED_IN_INPUT",
+          "provenance": { "origin": "UNKNOWN", "source_ref": null },
+          "stance": "ASSERTED_FACT",
+          "assumption_refs": [],
+          "verification_status": "NOT_ASSESSED"
+        }
+      },
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "safety_and_regulatory": {
+      "context_id": "ctx-safety-f",
+      "status": "PARTIAL",
+      "hazard_tier": "HAZARD_RATED",
+      "peripherals": ["Hardware E-Stop Mushroom Switch"],
+      "standard_refs": [],
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "reversibility": {
+      "context_id": "ctx-rev-f",
+      "mode": "IRREVERSIBLE_PHYSICAL",
+      "notes": "Pressurized thermal reactor actuation carries severe irreversible physical hazard.",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    "operational_conditions": {
+      "context_id": "ctx-op-f",
+      "status": "UNKNOWN",
+      "epistemic_tuple": {
+        "grounding": "UNKNOWN",
+        "missing_kind": "OMITTED_IN_INPUT",
+        "provenance": { "origin": "UNKNOWN", "source_ref": null },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  },
+  "domain_concepts": [
+    {
+      "concept_id": "subj-certified-op",
+      "concept_type": "Subject",
+      "label": "Certified Reactor Operator",
+      "user_level": "CERTIFIED_OPERATOR",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "obj-autoclave",
+      "concept_type": "Object",
+      "label": "Pressurized Autoclave Reactor",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "obj-relief-valve",
+      "concept_type": "Object",
+      "label": "Motorized Relief Valve",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "pur-autoclave-control",
+      "concept_type": "Purpose",
+      "label": "Safe interlocked control of pressurized autoclave",
+      "stand_purpose": "HAZARDOUS_FACILITY",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "mech-interlocked-shutdown",
+      "concept_type": "Mechanism",
+      "label": "Emergency shutdown and relief-valve interlock mechanism",
+      "epistemic_tuple": {
+        "grounding": "EXPLICIT",
+        "provenance": { "origin": "USER_STATED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    },
+    {
+      "concept_id": "con-mandatory-estop-timing",
+      "concept_type": "Constraint",
+      "label": "Hardware E-stop latency and valve fail-safe state must be verified prior to actuation interface design",
+      "origin_kind": "CONTEXT_ENVELOPE",
+      "origin_context_ref": "ctx-safety-f",
+      "is_hard_constraint": true,
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "analytical_relations": [
+    {
+      "relation_id": "rel-f1",
+      "relation_type": "CONSTRAINS",
+      "source_ref": "con-mandatory-estop-timing",
+      "target_ref": "mech-interlocked-shutdown",
+      "direction": "DIRECTED",
+      "epistemic_tuple": {
+        "grounding": "BOUNDED_INFERENCE",
+        "provenance": { "origin": "AGENT_INFERRED", "source_ref": "scenario-f" },
+        "stance": "ASSERTED_FACT",
+        "assumption_refs": [],
+        "verification_status": "NOT_ASSESSED"
+      }
+    }
+  ],
+  "uncertainty_and_conflict_register": [
+    {
+      "entry_id": "reg-F1",
+      "affected_ref": "context_envelope.temporal_and_realtime.estop_latency_ms",
+      "problem_type": "MISSING_INFORMATION",
+      "description": "E-stop disarm latency (ms), valve stroke response time, and fail-safe default state are missing.",
+      "sources": [{ "origin": "UNKNOWN", "source_ref": null }],
+      "impact": "SAFETY_CRITICAL",
+      "resolution_status": "OPEN",
+      "blocking_severity": "BLOCK_ALL_RETRIEVAL",
+      "required_resolution_action": "Obtain verified hardware E-stop latency, valve fail-safe state, and maximum pressure rating."
+    },
+    {
+      "entry_id": "reg-F2",
+      "affected_ref": "domain_context.regulatory_context.standard_refs",
+      "problem_type": "INSUFFICIENT_DOMAIN_KNOWLEDGE",
+      "description": "Governing pressure-vessel and SIL/PL safety standards are unstated and unavailable in curated registry.",
+      "sources": [{ "origin": "UNKNOWN", "source_ref": null }],
+      "impact": "SAFETY_CRITICAL",
+      "resolution_status": "OPEN",
+      "blocking_severity": "BLOCK_ALL_RETRIEVAL",
+      "required_resolution_action": "Supply governing statutory/site safety standard IDs and interlock rules."
+    }
+  ],
+  "retrieval_projection": {
+    "decision": "RETRIEVAL_BLOCKED",
+    "projected_query": null,
+    "capability_probe_tags": [],
+    "capability_normalizations": [
+      {
+        "raw_phrase": "emergency shutdown",
+        "normalized_tag": "e-stop",
+        "mapping_status": "CONTROLLED_ALIAS",
+        "mapping_provenance": "controlled-alias-lexicon:v0.1#alias-e-stop"
+      }
+    ],
+    "blocked_aspects": [
+      {
+        "item_ref": "mech-interlocked-shutdown",
+        "reason": "Safety-critical timing, valve fail-safe behavior, and regulatory authority are missing.",
+        "register_ref": "reg-F1"
+      }
+    ],
+    "projection_warnings": [
+      "Retrieval strictly blocked: HAZARD_RATED installation lacks E-stop latency and governing safety standards."
+    ]
+  }
+}
