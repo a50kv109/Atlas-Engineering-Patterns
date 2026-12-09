@@ -51,6 +51,7 @@ In full alignment with existing Atlas boundaries (`docs/ARCHITECTURE.md`, `docs/
 | [CROSS_AGENT_VALIDATION_PROTOCOL.md](CROSS_AGENT_VALIDATION_PROTOCOL.md) | **Stage R2.1 Empirical Protocol:** Cross-Agent Multi-LLM Test Design | 10-task frozen corpus (`TASK-A..J`), $\ge 3$ independent LLMs protocol, semantic agreement metrics, and pass thresholds (`NOT_YET_EXECUTED`) |
 | [STAGE_R2_1_COMPLETION_AUDIT.md](STAGE_R2_1_COMPLETION_AUDIT.md) | **Stage R2.1 Completion Audit:** Independent Verification Gate | Audits schema draft & validator limits, `11` fixtures, canonical `BL-07` tags, registry separation, and `R2_1_COMPLETE_WITH_LIMITATIONS` verdict |
 | [STAGE_R2_2_INDEPENDENT_VALIDATION_REPORT.md](STAGE_R2_2_INDEPENDENT_VALIDATION_REPORT.md) | **Stage R2.2 Independent Validation:** `Ajv2020` & Cross-Agent Audit | Standards-compliant `Ajv2020 8.20.0` Draft 2020-12 validation of `11` fixtures, Layer B cross-refs, `0/3` LLM runtime disclosure, and **`R2_2_COMPLETE_WITH_LIMITATIONS`** verdict |
+| [FORMULA_RELATION_SEPARATION_PATTERN.md](FORMULA_RELATION_SEPARATION_PATTERN.md) | **Methodological Extension (`PROPOSED`):** Formula–Relation Separation Pattern (FRSP) | Optional stand-modeling methodology separating standalone computational formulas (`F`) from systemic cross-entity relations (`R`), dependency graph $G = (F \cup R, E)$, and proof-vs-verification separation |
 
 ---
 
