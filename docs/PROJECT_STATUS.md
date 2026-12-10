@@ -8,12 +8,13 @@
 
 ## 1. Existing Baseline (Implemented & Tested)
 
-### A. Atlas Core & Retrieval Engine (`src/atlas/`)
-* **Status:** `TESTED` (128 executed TypeScript assertions passing via `npm test`: 19 audit + 8 epistemic loss + 29 NHFG + 17 retrieval integration + 24 geometry patterns + 17 VADP + 14 consolidated knowledge assertions).
+### A. Atlas Core, Knowledge Delivery & Retrieval Engine (`src/atlas/`)
+* **Status:** `TESTED` (158 executed TypeScript assertions passing via `npm test`: 19 audit + 8 epistemic loss + 29 NHFG + 17 retrieval integration + 24 geometry patterns + 17 VADP + 14 consolidated knowledge + 30 knowledge delivery assertions).
 * **Components:**
   * 60 canonical records (`src/atlas/canonicalData.ts`: 9 primitives, 37 patterns, 6 configurations, 4 implementations, 4 evidence records; newly consolidated VEL, dual-model structural, and assumption-contour entities remain in `PROPOSED` status with `evidenceIds: []`) with unique IDs and 5 entity classes.
   * Knowledge graph engine (`src/atlas/graphEngine.ts`) with zero dangling edges and validated edge constraints.
   * Retrieval and Composition engine (`src/atlas/retrievalEngine.ts`) enforcing hard constraints, conflict suppression, epistemic provenance labeling (`HEURISTIC_MATCH_ONLY`), and explicit Knowledge Gap accounting.
+  * Knowledge Delivery & Context Packaging (`src/atlas/knowledgeDelivery.ts`, `scripts/generate-knowledge-artifacts.ts`, `scripts/deliver-context.ts`, `public/atlas-knowledge-index.json`, `docs/CATALOG.md`, `ATLAS_AGENT_GUIDE.md`) providing zero-drift JSON/Markdown exports and bounded 10-section task context packages.
   * Normative and Human Factors Guidance (NHFG) integration layer (ISO 9241-110, anti-conflation safeguards).
 
 ### B. Pattern Lens Core Engine & AAM Gateway v0 (`pattern_lens/`)
@@ -57,7 +58,7 @@
 1. **GitHub Synchronization & Repository Hygiene:**
    * Synchronize post-audit documentation updates, `.gitignore` rules, and untrack legacy Python `__pycache__/*.pyc` artifacts from Git history.
 2. **AI-Agent Knowledge Navigation Improvements:**
-   * Generate a searchable Markdown pattern catalog (`docs/CATALOG.md`) and test traceability matrix (`docs/TESTING.md` / `TEST_TRACEABILITY_MATRIX.md`) per `artifacts/atlas_agent_evaluation_v1/`.
+   * Searchable Markdown catalog (`docs/CATALOG.md`), machine-readable JSON index (`public/atlas-knowledge-index.json`), compact guide (`ATLAS_AGENT_GUIDE.md`), and task CLI (`npm run deliver`) implemented and tested; remaining item: automated test traceability matrix (`TEST_TRACEABILITY_MATRIX.md`) per `artifacts/atlas_agent_evaluation_v1/`.
 3. **Retrieval Capability-Matching Calibration:**
    * Align multi-word capability matching between scoring and `knowledgeGaps` checks in `src/atlas/retrievalEngine.ts`.
 4. **External AAM-V2 Runtime Integration:**

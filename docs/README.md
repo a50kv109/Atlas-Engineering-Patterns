@@ -18,6 +18,9 @@
 * [TESTING.md](TESTING.md) — Testing philosophy and execution guidelines (`SOURCE-CONFIRMED`)
 
 ## Category 2: Contracts and Data Models
+* [ATLAS_AGENT_GUIDE.md](../ATLAS_AGENT_GUIDE.md) — Compact self-contained AI agent entry guide, acronym decoder (`VADP`, `DRA`, `FRSP`, `ECL`, `NHFG`, `APPM`), task-to-pattern decision table, and reusable runtime sync/lifecycle contracts (`IMPLEMENTED`)
+* [CATALOG.md](CATALOG.md) — Deterministic 60-entity canonical catalog auto-generated from `src/atlas/canonicalData.ts` (`npm run generate:index`) with SHA-256 integrity digest (`GENERATED`)
+* [KNOWLEDGE_DELIVERY_GUIDE.md](KNOWLEDGE_DELIVERY_GUIDE.md) — Architecture, Google AI Studio workflows, 4 integration channels, CLI packager contract, and worked scenario comparisons (`IMPLEMENTED`)
 * [ONTOLOGY.md](ONTOLOGY.md) — 5 canonical entity classes and graph relationship rules (`SOURCE-CONFIRMED`)
 * [KNOWLEDGE_LIFECYCLE.md](KNOWLEDGE_LIFECYCLE.md) — Lifecycle status definitions (`PROPOSED` to `VERIFIED`) (`SOURCE-CONFIRMED`)
 * [RETRIEVAL_AND_COMPOSITION.md](RETRIEVAL_AND_COMPOSITION.md) — Retrieval and composition engine design (`SOURCE-CONFIRMED`)
@@ -41,6 +44,7 @@
 ## Category 7: Testing and Audit Reports
 * [ATLAS_INDEPENDENT_CAPABILITY_ASSESSMENT.md](ATLAS_INDEPENDENT_CAPABILITY_ASSESSMENT.md) — Independent technical capability discovery and assessment across `src/atlas/`, `pattern_lens/`, `NHFG`, and `docs/`, separating `CONFIRMED_IMPLEMENTED`, `PARTIALLY_IMPLEMENTED`, `DOCUMENTED_ONLY`, `INFERRED_FROM_ARCHITECTURE`, and `NOT_SUPPORTED` capabilities (`AUDIT`)
 * [ENGINEERING_KNOWLEDGE_CONSOLIDATION_REPORT.md](../ENGINEERING_KNOWLEDGE_CONSOLIDATION_REPORT.md) — Comprehensive audit and repository integration report consolidating VEL visual ergonomics, Dual Model F/R hypergraph views, cognitive representation selection, constraint relaxation UI contracts, and visual-knowledge transfer (`60` canonical entities; zero test regressions)
+* [ATLAS_KNOWLEDGE_DELIVERY_REPORT.md](../ATLAS_KNOWLEDGE_DELIVERY_REPORT.md) — Final engineering report on the external AI agent knowledge delivery mechanism (`public/atlas-knowledge-index.json`, `docs/CATALOG.md`, `ATLAS_AGENT_GUIDE.md`, CLI packager, and 2-scenario verification) (`IMPLEMENTED` / `TESTED`)
 * [ATLAS_MISSION_ALIGNMENT_AUDIT.md](ATLAS_MISSION_ALIGNMENT_AUDIT.md) — Atlas / ECL Purpose & Mission Alignment Audit (`MISSION_ALIGNMENT_COMPLETE_WITH_GAPS`) (`PRELIMINARY` / `AUDIT`)
 * [POST_AUDIT_BASELINE_V1.md](POST_AUDIT_BASELINE_V1.md) — Post-Audit Baseline v1: GitHub synchronization check, documentation & canonical integrity, and AI-agent usability review (`SOURCE-CONFIRMED`)
 * [REPOSITORY_AUDIT_REPORT.md](REPOSITORY_AUDIT_REPORT.md) — Comprehensive repository audit report, findings classification, and corrections log (`SOURCE-CONFIRMED`)

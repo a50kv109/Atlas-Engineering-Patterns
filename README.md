@@ -4,7 +4,7 @@
 **Domain**: Interface Configuration for Educational, Research, and Laboratory Stands
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
-[![Tests](https://img.shields.io/badge/tests-128%20passed%20%2F%200%20failed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-158%20passed%20%2F%200%20failed-brightgreen.svg)]()
 [![TypeScript](https://img.shields.io/badge/TypeScript-ES2022-blue.svg)]()
 [![Ontology](https://img.shields.io/badge/Ontology-5%20Classes%20%C2%B7%208%20Relations-cyan.svg)]()
 [![NHFG](https://img.shields.io/badge/NHFG-Retrieval%20Integrated-purple.svg)]()
@@ -112,7 +112,8 @@ The included laboratory workbench UI provides:
 | **Deterministic Reasoning Anchor (DRA)** | **Implemented & Documented**: 7-stage agent reasoning anchor (`docs/PATTERN_DRA.md`). |
 | **Visual Analytical Discovery Pattern (VADP)** | **Proposed & Documented**: 7-stage visual hypothesis & formal verification workflow (`pat-visual-analytical-discovery`, `PROPOSED`, `evidenceIds: []`; see `docs/PATTERN_VADP.md`). |
 | **Normative Guidance (NHFG Layer)** | **Implemented & Integrated (Stage D)**: 3 ISO sources, 7 ISO 9241-110 principles, integrated with `RetrievalEngine`, traceable mappings, non-linear status model (`docs/NHFG_RETRIEVAL_INTEGRATION.md`). |
-| **Automated Test Suites** | **Implemented & Tested**: 128 executed TypeScript assertions pass via `npm test` (19 audit + 8 epistemic loss + 29 NHFG pilot + 17 retrieval integration + 24 geometry patterns + 17 VADP + 14 consolidated knowledge assertions); plus 34/34 Python Pattern Lens + AAM Gateway v0 unit tests. |
+| **Automated Test Suites** | **Implemented & Tested**: 158 executed TypeScript assertions pass via `npm test` (19 audit + 8 epistemic loss + 29 NHFG pilot + 17 retrieval integration + 24 geometry patterns + 17 VADP + 14 consolidated knowledge + 30 knowledge delivery assertions); plus 34/34 Python Pattern Lens + AAM Gateway v0 unit tests. |
+| **Agent Knowledge Delivery** | **Implemented & Tested**: Single-source-of-truth agent index (`public/atlas-knowledge-index.json`), deterministic catalog (`docs/CATALOG.md`), compact pasteable entry guide (`ATLAS_AGENT_GUIDE.md`), and task-filtered CLI packager (`npm run deliver`). |
 | **Physical Safety** | **Not Claimed**: UI components integrate with hardware loops; software does not substitute for hardware functional safety. |
 
 ---
@@ -146,9 +147,21 @@ npm run lint
 
 ### Automated Test Suite Execution
 ```bash
-# Runs all 7 TypeScript test suites (128 executed assertions across audit, epistemic loss, NHFG, retrieval integration, geometry patterns, VADP, and consolidated knowledge)
+# Runs all 8 TypeScript test suites (158 executed assertions across audit, epistemic loss, NHFG, retrieval integration, geometry patterns, VADP, consolidated knowledge, and knowledge delivery)
 npm test
 ```
+
+### AI Agent Knowledge Delivery & Catalog Generation
+```bash
+# Regenerate public/atlas-knowledge-index.json and docs/CATALOG.md from canonicalData.ts
+npm run generate:index
+
+# Generate a bounded 10-section task context package (or export a multi-file Level-3 bundle / single spec)
+npm run deliver -- --query "Create a geometric construction stand with multiple synchronized representations of one model and invariant checking"
+npm run deliver -- --query "..." --bundle-dir ./atlas_bundle
+npm run deliver -- --id pat-dual-model-structural-view
+```
+See [`ATLAS_AGENT_GUIDE.md`](ATLAS_AGENT_GUIDE.md), [`docs/CATALOG.md`](docs/CATALOG.md), and [`docs/KNOWLEDGE_DELIVERY_GUIDE.md`](docs/KNOWLEDGE_DELIVERY_GUIDE.md).
 
 ### Production Build
 ```bash
