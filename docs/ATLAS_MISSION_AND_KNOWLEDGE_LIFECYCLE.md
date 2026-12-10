@@ -1,9 +1,9 @@
 # Atlas Engineering Patterns — Dual Mission, Preliminary Planning & Cumulative Knowledge Lifecycle
 
 **Status:** `PRELIMINARY` *(Mission Alignment Specification — distinguishes `SOURCE-CONFIRMED` existing Atlas mechanisms from `PROPOSED` conceptual extensions)*  
-**Last Updated:** `2026-11-30`  
-**Operating Boundary:** Documentation & Architectural Alignment Only (zero runtime modifications to `src/`, `pattern_lens/`, `56` canonical records, `KnowledgeGraph`, `RetrievalEngine`, or `PROBLEM_DECOMPOSITION_SCHEMA_V0_1.json`)  
-**Related Specifications:** [README.md](../README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ONTOLOGY.md](ONTOLOGY.md), [KNOWLEDGE_LIFECYCLE.md](KNOWLEDGE_LIFECYCLE.md), [Engineering Cognition Layer (ECL)](research/engineering-cognition/README.md), [DOMAIN_CONTEXT_MODEL.md](research/engineering-cognition/DOMAIN_CONTEXT_MODEL.md), [PROBLEM_DECOMPOSITION_SPEC_V0_1.md](research/engineering-cognition/PROBLEM_DECOMPOSITION_SPEC_V0_1.md), [FORMULA_RELATION_SEPARATION_PATTERN.md](research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md) (`PROPOSED`)
+**Last Updated:** `2026-12-10`  
+**Operating Boundary:** Architectural & Knowledge-Lifecycle Specification (`src/atlas/` retrieval/graph runtime mechanics remain unchanged across `60` canonical records in `canonicalData.ts`; ECL remains pre-canonical)  
+**Related Specifications:** [README.md](../README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ONTOLOGY.md](ONTOLOGY.md), [KNOWLEDGE_LIFECYCLE.md](KNOWLEDGE_LIFECYCLE.md), [Engineering Cognition Layer (ECL)](research/engineering-cognition/README.md), [DOMAIN_CONTEXT_MODEL.md](research/engineering-cognition/DOMAIN_CONTEXT_MODEL.md), [PROBLEM_DECOMPOSITION_SPEC_V0_1.md](research/engineering-cognition/PROBLEM_DECOMPOSITION_SPEC_V0_1.md), [FORMULA_RELATION_SEPARATION_PATTERN.md](research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md) (`PROPOSED`), [VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md](research/VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md) (`PROPOSED`), [COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md](research/COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md) (`PROPOSED`)
 
 ---
 

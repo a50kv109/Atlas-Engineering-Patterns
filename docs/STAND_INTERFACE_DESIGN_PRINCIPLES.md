@@ -161,18 +161,21 @@ The exact status vocabulary should reuse Atlas's existing lifecycle and epistemi
 These principles are intentionally not submitted as new canonical patterns. To prevent conceptual conflation, note the precise boundaries between high-level architectural principles and existing Atlas canonical patterns:
 
 1. **`P-01 Dual-Workspace Principle`** defines the macro-organizational split between the **Visual / Experimental Workspace** (interacting with viewport representation/apparatus) and the **Analytical Workspace** (measurements, plots, formulas, tables, and derived indicators).
-2. **`pat-reference-experiment-dual-workspace`** addresses a more specific micro-layout mechanism: side-by-side or layered comparison of a **locked baseline reference state** versus a **mutable experimental perturbation state** with delta highlighting.
-3. **`pat-visual-analytical-discovery` (VADP)** governs the 7-stage interactive analytical workflow (System Decomposition -> Parametric Modeling -> Visual Analytics -> Pattern Detection [V-01..V-12] -> Hypothesis Formation -> Formal Verification -> Knowledge Extraction) across multi-curve or multi-representation views.
+2. **`pat-reference-experiment-dual-workspace`** addresses comparing two model states side by side: a **locked baseline reference state** versus a **mutable experimental perturbation state** with delta highlighting.
+3. **`pat-dual-state-representation`** synchronizes the human-facing diagnostic view with a portable serialized state passport (JSON/PGS).
+4. **`pat-dual-model-structural-view`** (`PROPOSED`) renders **one authoritative stand model** simultaneously as a spatial/geometric viewport and a lossless bipartite `F | R | Results` structural hypergraph synchronized via `SemanticId`.
+5. **`pat-visual-analytical-discovery` (VADP)** governs the 7-stage interactive analytical workflow (System Decomposition -> Parametric Modeling -> Visual Analytics -> Pattern Detection [V-01..V-12] -> Hypothesis Formation -> Formal Verification -> Knowledge Extraction) across multi-curve or multi-representation views.
 
 Initial mapping for review:
 
 | Design principle | Likely Atlas relationship | Treatment |
 |---|---|---|
-| Dual visual / analytical workspaces | Macro-level split distinct from `pat-reference-experiment-dual-workspace` and `pat-visual-analytical-discovery` | Compare and reuse; avoid duplicate pattern |
-| Shared-state coordination | Existing synchronized multi-screen / overview-detail patterns | Check coverage and refine only if a distinct interface problem remains |
-| Adaptive multi-window workspace | Existing multi-screen patterns and layout primitives | Candidate refinement, not automatically a new canonical record |
+| Dual visual / analytical workspaces | Macro-level split distinct from `pat-reference-experiment-dual-workspace`, `pat-dual-state-representation`, `pat-dual-model-structural-view`, and VADP | Compare and reuse; avoid duplicate pattern |
+| Shared-state coordination | `pat-unified-semantic-selection`, `pat-causal-impact-highlighting`, and multi-screen views | Reuse single-authority `SemanticId` (`Hover/Select/Mutate`) discipline |
+| Visual-ergonomic rail & viewport hygiene | `prim-split-console-layout`, `prim-stepper-scrubber`, `prim-state-annunciator-matrix`, `prim-inline-schematic-selector`, `pat-syntactic-parameter-contour-linking`, `pat-consistent-editor-anatomy` | See Section 8 and [VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md](research/VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md) |
+| Cognitive representation & assumption exploration | VADP Stage 3, `pat-dual-model-structural-view`, `pat-assumption-contour-explorer` | See [COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md](research/COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md) |
 | Parameter exploration and synchronized plots | `pat-visual-analytical-discovery` (VADP) | Reuse VADP boundary and primitives |
-| Epistemic labels and provenance display | `PATTERN_DRA.md`, VADP, and existing status-display patterns | Reuse existing epistemic safeguards |
+| Epistemic labels and provenance display | `PATTERN_DRA.md`, VADP, `pat-epistemic-status-labeling`, and `pat-assumption-contour-explorer` | Reuse existing epistemic safeguards |
 | External publication / reproduction UI | Potential future interface-pattern candidate | Keep proposed until duplicate analysis and a concrete interface problem statement exist |
 | Interactive publication linkage | Potential future interface-pattern candidate | Keep proposed; distinguish replay, live execution, and verification |
 | Custom stand derivation / official core evolution | Outside Atlas's strict interface-configuration scope | Do not add as Atlas canonical patterns |
@@ -187,7 +190,17 @@ A principle in this document should become a canonical Atlas pattern only when a
 4. Its applicability, constraints, trade-offs, and required primitives can be stated concretely.
 5. Its lifecycle status accurately reflects the available evidence. A conceptual proposal remains `PROPOSED`; it must not be described as tested or verified without evidence.
 
-## 8. Non-Goals and Explicit Exclusions
+## 8. Visual Ergonomics, Representation Selection & Interaction Hygiene
+
+Distilled from [VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md](research/VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md) and [COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md](research/COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md) (`PROPOSED` methodological guidance):
+
+1. **Viewport Guard Zone & Luminance Separation (`prim-split-console-layout`):** Peripheral HUD panels, floating docks, and headers must maintain strict viewport guard zones so they never occlude interactive canvas controls or key numerical readouts. Active inspection stages should sit in clear luminance contrast against static control rails.
+2. **Positional Stability & Cross-Plane Alignment (`pat-consistent-editor-anatomy`):** Reserve fixed non-shifting slots for status headers to eliminate layout jitter, and align primary axes and scale bars across comparative views.
+3. **Quiet Legible Baseline & Spatial Reset Isolation (`prim-state-annunciator-matrix`):** Keep inactive state cells quiet yet readable (`>= 4.5:1` non-color contrast—avoid literal dark-filter dimming), pair color with non-color symbols/text, separate orthogonal state axes (*interaction / topology / computation / epistemic*), and physically isolate destructive reset actions from routine parameter steppers.
+4. **Visible Step Multipliers & Track Landmarks (`prim-stepper-scrubber`):** Surface critical points (e.g., bifurcations, $0^\circ/45^\circ/90^\circ$) on slider tracks and expose visible step-multiplier controls (`1x / 0.1x / 0.01x`) instead of hidden keyboard-modifier chords.
+5. **Polymorphic Representation & Click-to-Source Navigation:** Project one authoritative semantic model into the task-matched cognitive representation (procedure, matrix, continuous stage, `F/R` 1st-order ego hypergraph, or proof-audit ledger) with direct click-to-model navigation, toggleable assumption contours, and clear visual separation between an operator's ephemeral scratchpad and verified findings.
+
+## 9. Non-Goals and Explicit Exclusions
 
 This document does not specify:
 - a universal research data repository or laboratory information management system;
@@ -201,4 +214,4 @@ These exclusions preserve Atlas's strict focus on reusable interface configurati
 
 ---
 
-**Status note:** This is a preliminary design-principles document distilled from a conceptual architecture discussion. It is not empirical evidence, a canonical pattern record, or an implementation specification. All candidate extractions require duplicate review, schema validation, and human review under `CONTRIBUTING.md`.
+**Status note:** This is a preliminary design-principles document distilled from conceptual architecture and visual-ergonomics reviews. It is not empirical evidence, a canonical pattern record, or an implementation specification. All candidate extractions require duplicate review, schema validation, and human review under `CONTRIBUTING.md`.

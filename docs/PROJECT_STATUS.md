@@ -1,7 +1,7 @@
 # Project Status & Development Roadmap
 
 **Status:** `PRELIMINARY`  
-**Last Updated:** 2026-11-27  
+**Last Updated:** 2026-12-10  
 **Scope:** Summary of implemented components, preliminary architectural designs, open questions, and next development milestones.
 
 ---
@@ -9,9 +9,9 @@
 ## 1. Existing Baseline (Implemented & Tested)
 
 ### A. Atlas Core & Retrieval Engine (`src/atlas/`)
-* **Status:** `TESTED` (114 executed TypeScript assertions passing via `npm test`: 19 audit + 8 epistemic loss + 29 NHFG + 17 retrieval integration + 24 geometry patterns + 17 VADP assertions).
+* **Status:** `TESTED` (128 executed TypeScript assertions passing via `npm test`: 19 audit + 8 epistemic loss + 29 NHFG + 17 retrieval integration + 24 geometry patterns + 17 VADP + 14 consolidated knowledge assertions).
 * **Components:**
-  * 56 canonical records (`src/atlas/canonicalData.ts`: 53 baseline records + 2 geometry patterns + `pat-visual-analytical-discovery` in `SPECIFIED`/`PROPOSED` status) with unique IDs and 5 entity classes (Primitives, Patterns, Configurations, Implementations, Evidence).
+  * 60 canonical records (`src/atlas/canonicalData.ts`: 9 primitives, 37 patterns, 6 configurations, 4 implementations, 4 evidence records; newly consolidated VEL, dual-model structural, and assumption-contour entities remain in `PROPOSED` status with `evidenceIds: []`) with unique IDs and 5 entity classes.
   * Knowledge graph engine (`src/atlas/graphEngine.ts`) with zero dangling edges and validated edge constraints.
   * Retrieval and Composition engine (`src/atlas/retrievalEngine.ts`) enforcing hard constraints, conflict suppression, epistemic provenance labeling (`HEURISTIC_MATCH_ONLY`), and explicit Knowledge Gap accounting.
   * Normative and Human Factors Guidance (NHFG) integration layer (ISO 9241-110, anti-conflation safeguards).

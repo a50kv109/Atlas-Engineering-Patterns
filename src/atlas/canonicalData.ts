@@ -90,7 +90,7 @@ export const CANONICAL_PRIMITIVES: PrimitiveEntity[] = [
     type: 'primitive',
     title: 'Bounded Numeric Stepper & Scrubber',
     shortDescription: 'Dual-speed rotary/linear parameter adjustment with hardware boundary clamping and direct keypad entry.',
-    fullDescription: 'Combines fine arrow stepping, coarse dragging scrubber, and double-click direct numerical entry with explicit physical unit display (e.g. mm/s, kPa, deg C).',
+    fullDescription: 'Combines fine arrow stepping, coarse dragging scrubber, and double-click direct numerical entry with explicit physical unit display (e.g. mm/s, kPa, deg C). Supports visible critical-point markers along the track (e.g. bifurcations, geometric landmarks, resonance bounds) and an explicit visible step-multiplier selector (1x, 0.1x, 0.01x) instead of hidden modifier-only gestures.',
     lifecycleStatus: 'TESTED',
     domainCategory: 'controls',
     tags: ['controls', 'input', 'bounds', 'stepper', 'units'],
@@ -102,7 +102,7 @@ export const CANONICAL_PRIMITIVES: PrimitiveEntity[] = [
     telemetryRateMaxHz: 60,
     authorOrSource: 'Industrial Automation Group',
     createdAt: '2025-01-20',
-    updatedAt: '2026-02-15',
+    updatedAt: '2026-12-10',
     evidenceIds: ['evid-aero-lab-student-trials-report'],
     relations: [
       { sourceId: 'prim-stepper-scrubber', relation: 'VERIFIED_BY', targetId: 'evid-aero-lab-student-trials-report' },
@@ -138,7 +138,7 @@ export const CANONICAL_PRIMITIVES: PrimitiveEntity[] = [
     type: 'primitive',
     title: 'State Annunciator & Interlock Matrix',
     shortDescription: 'Industrial-grade grid of discrete status cells with latched alarm acknowledgement and trip tracing.',
-    fullDescription: 'Compact multi-cell annunciator display indicating valve positions, vacuum levels, interlock closures, and thermal limits with clear text and standardized IEC state indicators.',
+    fullDescription: 'Compact multi-cell annunciator display indicating valve positions, vacuum levels, interlock closures, and thermal limits with clear text and standardized IEC state indicators. Preserves a quiet baseline where inactive cells remain legible (>= 4.5:1 text/icon contrast without low-opacity dark hiding), pairs color with non-color symbol/text redundancy, separates interaction/model/compute/epistemic states, and isolates destructive reset actions from routine parameter controls.',
     lifecycleStatus: 'INDEPENDENTLY_VERIFIED',
     domainCategory: 'safety',
     tags: ['annunciator', 'alarm', 'interlock', 'iec-60073', 'safety'],
@@ -150,7 +150,7 @@ export const CANONICAL_PRIMITIVES: PrimitiveEntity[] = [
     telemetryRateMaxHz: 50,
     authorOrSource: 'Nuclear & High-Hazard Test Facility',
     createdAt: '2024-12-05',
-    updatedAt: '2026-01-30',
+    updatedAt: '2026-12-10',
     evidenceIds: ['evid-high-voltage-safety-audit-2024'],
     relations: [
       { sourceId: 'prim-state-annunciator-matrix', relation: 'VERIFIED_BY', targetId: 'evid-high-voltage-safety-audit-2024' },
@@ -161,8 +161,8 @@ export const CANONICAL_PRIMITIVES: PrimitiveEntity[] = [
     id: 'prim-split-console-layout',
     type: 'primitive',
     title: 'Asymmetric Split Console Layout',
-    shortDescription: 'Ergonomic 3-zone layout: left parameter control rail, center visual inspection stage, bottom telemetry tray.',
-    fullDescription: 'The baseline workspace layout for desktop and benchtop stands. Keeps input controls segregated from active visualization, preventing hand occlusions on touch monitors.',
+    shortDescription: 'Ergonomic 3-zone layout with viewport guard zones: left parameter control rail, center visual inspection stage, bottom telemetry tray.',
+    fullDescription: 'The baseline workspace layout for desktop and benchtop stands. Keeps input controls segregated from active visualization, prevents hand occlusions on touch monitors, enforces a strict viewport guard zone so peripheral overlays never occlude interactive canvas controls or key readouts, and separates the active inspection stage from static console rails via luminance and contrast framing.',
     lifecycleStatus: 'INDEPENDENTLY_VERIFIED',
     domainCategory: 'layout',
     tags: ['layout', 'split-view', 'ergonomics', 'console', 'workspace'],
@@ -173,10 +173,11 @@ export const CANONICAL_PRIMITIVES: PrimitiveEntity[] = [
     supportsKeyboard: true,
     authorOrSource: 'Lab Workbench Architecture Group',
     createdAt: '2024-10-15',
-    updatedAt: '2026-02-18',
+    updatedAt: '2026-12-10',
     evidenceIds: ['evid-iso-9241-ergonomics-study-2023'],
     relations: [
-      { sourceId: 'prim-split-console-layout', relation: 'VERIFIED_BY', targetId: 'evid-iso-9241-ergonomics-study-2023' }
+      { sourceId: 'prim-split-console-layout', relation: 'VERIFIED_BY', targetId: 'evid-iso-9241-ergonomics-study-2023' },
+      { sourceId: 'prim-split-console-layout', relation: 'COMPOSES_WITH', targetId: 'prim-inline-schematic-selector' }
     ]
   },
   {
@@ -200,6 +201,28 @@ export const CANONICAL_PRIMITIVES: PrimitiveEntity[] = [
     evidenceIds: ['evid-iso-9241-ergonomics-study-2023'],
     relations: [
       { sourceId: 'prim-multichannel-waterfall', relation: 'VERIFIED_BY', targetId: 'evid-iso-9241-ergonomics-study-2023' }
+    ]
+  },
+  {
+    id: 'prim-inline-schematic-selector',
+    type: 'primitive',
+    title: 'Inline Schematic Mode Selector',
+    shortDescription: 'Discrete stand mode selector pairing minimal 3-4-primitive SVG structural schematics with concise text and accessible labels.',
+    fullDescription: 'Compact control-rail primitive for switching stand geometric families, signal topologies, or solver modes. Embeds crisp 3-to-4-primitive schematic glyph icons alongside short text labels and explicit aria-label semantics so operators recognize structural regimes visually without modal menus.',
+    lifecycleStatus: 'PROPOSED',
+    domainCategory: 'controls',
+    tags: ['selector', 'schematic', 'svg', 'modes', 'control-rail', 'vel'],
+    uiSlot: 'control-rail',
+    renderingTech: 'SVG',
+    minFootprintPixels: { width: 200, height: 64 },
+    supportsTouch: true,
+    supportsKeyboard: true,
+    authorOrSource: 'Atlas Visual Engineering Language Research',
+    createdAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    evidenceIds: [],
+    relations: [
+      { sourceId: 'prim-inline-schematic-selector', relation: 'COMPOSES_WITH', targetId: 'prim-split-console-layout', rationale: 'Docks cleanly inside the static left control rail without encroaching on the central viewport.' }
     ]
   }
 ];
@@ -651,6 +674,7 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
     relations: [
       { sourceId: 'pat-reference-experiment-dual-workspace', relation: 'USES', targetId: 'prim-split-console-layout' },
       { sourceId: 'pat-reference-experiment-dual-workspace', relation: 'COMPOSES_WITH', targetId: 'pat-experiment-history-state-restore' },
+      { sourceId: 'pat-reference-experiment-dual-workspace', relation: 'COMPOSES_WITH', targetId: 'pat-dual-model-structural-view', rationale: 'Provides structural diff comparison across locked reference and mutable experimental planes.' },
       { sourceId: 'pat-reference-experiment-dual-workspace', relation: 'IMPLEMENTED_IN', targetId: 'impl-cqns-001-stand-interface' },
       { sourceId: 'pat-reference-experiment-dual-workspace', relation: 'VERIFIED_BY', targetId: 'evid-cqns-001-interface-analysis' }
     ]
@@ -772,6 +796,7 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
     relations: [
       { sourceId: 'pat-epistemic-status-labeling', relation: 'COMPOSES_WITH', targetId: 'pat-guided-student-experiment-stepper' },
       { sourceId: 'pat-epistemic-status-labeling', relation: 'COMPOSES_WITH', targetId: 'pat-tabular-object-inspector' },
+      { sourceId: 'pat-epistemic-status-labeling', relation: 'COMPOSES_WITH', targetId: 'pat-assumption-contour-explorer', rationale: 'Labels solver-verified guarantees, heuristic redundancies, and UNKNOWN_SOLVER_LIMIT states separately under assumption relaxation.' },
       { sourceId: 'pat-epistemic-status-labeling', relation: 'IMPLEMENTED_IN', targetId: 'impl-cqns-001-stand-interface' },
       { sourceId: 'pat-epistemic-status-labeling', relation: 'VERIFIED_BY', targetId: 'evid-cqns-001-interface-analysis' }
     ]
@@ -855,6 +880,7 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
       { sourceId: 'pat-preview-validate-commit', relation: 'USES', targetId: 'prim-state-annunciator-matrix' },
       { sourceId: 'pat-preview-validate-commit', relation: 'COMPOSES_WITH', targetId: 'pat-on-demand-object-discovery' },
       { sourceId: 'pat-preview-validate-commit', relation: 'COMPOSES_WITH', targetId: 'pat-dual-operator-safety-interlock' },
+      { sourceId: 'pat-preview-validate-commit', relation: 'COMPOSES_WITH', targetId: 'pat-assumption-contour-explorer', rationale: 'Guards structural assumption toggles and reveals admissibility transitions before commit.' },
       { sourceId: 'pat-preview-validate-commit', relation: 'IMPLEMENTED_IN', targetId: 'impl-cqns-001-stand-interface' },
       { sourceId: 'pat-preview-validate-commit', relation: 'VERIFIED_BY', targetId: 'evid-cqns-001-interface-analysis' }
     ]
@@ -863,41 +889,47 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
     id: 'pat-unified-semantic-selection',
     type: 'pattern',
     title: 'Unified Semantic Selection',
-    shortDescription: 'Synchronous selection highlighting across scene, tables, and graphs for specific model objects.',
-    fullDescription: 'Ensures that selecting a model object in the 3D scene instantaneously updates highlighting in all related interface views, including parameter tables, telemetry graphs, and property panels.',
+    shortDescription: 'Synchronous bidirectional SemanticId selection and hover coordination across scene, tables, and structural graphs.',
+    fullDescription: 'Ensures that hovering, selecting, or mutating a model element identified by a stable SemanticId instantaneously synchronizes highlighting across all stand views—including the spatial geometry stage, parameter tables, telemetry plots, and F/R structural hypergraphs—via a single-source-of-truth event discipline that prevents feedback loops.',
     lifecycleStatus: 'PROPOSED',
     domainCategory: 'telemetry',
-    tags: ['selection', 'sync', 'semantic', 'interaction', '3d-geometry'],
-    problemStatement: 'In complex multi-view interfaces, identifying which table row corresponds to a specific 3D model feature requires repetitive manual lookup.',
-    solutionSummary: 'Implement a centralized selection-state manager that broadcasts highlighted object identifiers to all registered interface subscribers.',
-    tradeOffs: { advantages: ['Reduces cognitive overhead of lookup'], disadvantages: ['Requires unified identifier schema across all subsystems'] },
+    tags: ['selection', 'sync', 'semantic', 'interaction', '3d-geometry', 'semantic-id'],
+    problemStatement: 'In complex multi-view stand interfaces, identifying which table row or structural relation node corresponds to a geometric feature requires repetitive manual lookup, while naive two-way bindings introduce event loops.',
+    solutionSummary: 'Implement a centralized single-source-of-truth SemanticId selection bus supporting Hover, Select, and Mutate channels with loop prevention across all registered views.',
+    tradeOffs: { advantages: ['Reduces cognitive overhead of cross-view lookup', 'Prevents circular selection event storms across multiple synchronized panes'], disadvantages: ['Requires unified SemanticId identifier schema across all stand subsystems'] },
     applicability: { purposes: ['RESEARCH_BENCH', 'STUDENT_LAB_EXPERIMENT'], targetLevels: ['UNDERGRADUATE', 'RESEARCHER'], minScreens: 1, requiredPeripherals: [], hardConstraints: [] },
     primitiveIds: ['prim-crosshair-canvas'],
-    authorOrSource: '3D Geometry Stand (Unified Semantic Selection)',
+    authorOrSource: '3D Geometry Stand (Unified Semantic Selection); Dual Model Representation Research',
     createdAt: '2026-10-19',
-    updatedAt: '2026-10-19',
+    updatedAt: '2026-12-10',
     evidenceIds: [],
-    relations: []
+    relations: [
+      { sourceId: 'pat-unified-semantic-selection', relation: 'COMPOSES_WITH', targetId: 'pat-causal-impact-highlighting', rationale: 'Pairs SemanticId focus with dynamic change vs invariant highlighting.' },
+      { sourceId: 'pat-unified-semantic-selection', relation: 'COMPOSES_WITH', targetId: 'pat-dual-model-structural-view', rationale: 'Provides the SemanticId Hover/Select/Mutate synchronization bus between geometric canvas and structural F/R hypergraph.' }
+    ]
   },
   {
     id: 'pat-causal-impact-highlighting',
     type: 'pattern',
     title: 'Causal Impact Highlighting',
-    shortDescription: 'Visual distinction between changed elements and those maintaining system state.',
-    fullDescription: 'After an object or parameter modification, the interface immediately distinguishes elements affected by the change from those that remain in their previous stable state.',
+    shortDescription: 'Visual distinction between changed elements (Delta) and elements preserving system invariants.',
+    fullDescription: 'After an object or parameter modification on a stand, the interface immediately distinguishes elements affected by the delta from dependent relations or invariants that remain preserved across the perturbation.',
     lifecycleStatus: 'PROPOSED',
     domainCategory: 'telemetry',
-    tags: ['impact', 'causal', 'highlight', 'interaction', '3d-geometry'],
-    problemStatement: 'Users struggle to discern the local consequences of parameter adjustments within complex, interdependent 3D models.',
-    solutionSummary: 'Compute impact sets via dependency graph traversal and visually render differential overlays on affected components.',
-    tradeOffs: { advantages: ['Clarifies causal relations in complex systems'], disadvantages: ['Requires maintainance of accurate dependency graphs'] },
+    tags: ['impact', 'causal', 'highlight', 'interaction', '3d-geometry', 'invariants'],
+    problemStatement: 'Users struggle to discern which local properties mutated and which global invariants remained preserved after parameter adjustments in interdependent models.',
+    solutionSummary: 'Compute impact sets via dependency graph traversal and render distinct differential overlays separating mutated delta nodes from preserved invariants.',
+    tradeOffs: { advantages: ['Clarifies causal relations and invariant stability in complex systems'], disadvantages: ['Requires maintenance of accurate dependency graphs'] },
     applicability: { purposes: ['RESEARCH_BENCH'], targetLevels: ['RESEARCHER'], minScreens: 1, requiredPeripherals: [], hardConstraints: [] },
     primitiveIds: ['prim-crosshair-canvas'],
-    authorOrSource: '3D Geometry Stand (Causal Impact Highlighting)',
+    authorOrSource: '3D Geometry Stand (Causal Impact Highlighting); Dual Model Representation Research',
     createdAt: '2026-10-19',
-    updatedAt: '2026-10-19',
+    updatedAt: '2026-12-10',
     evidenceIds: [],
-    relations: []
+    relations: [
+      { sourceId: 'pat-causal-impact-highlighting', relation: 'COMPOSES_WITH', targetId: 'pat-unified-semantic-selection', rationale: 'Triggers causal delta highlighting around the currently focused SemanticId.' },
+      { sourceId: 'pat-causal-impact-highlighting', relation: 'COMPOSES_WITH', targetId: 'pat-syntactic-parameter-contour-linking', rationale: 'Complements syntactic parameter rail contours with dynamic perturbation impact cues.' }
+    ]
   },
   {
     id: 'pat-agent-gateway-ledger',
@@ -1063,7 +1095,10 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
     createdAt: '2026-10-19',
     updatedAt: '2026-10-19',
     evidenceIds: [],
-    relations: [{ sourceId: 'pat-data-properties-tool-separation', relation: 'USES', targetId: 'prim-split-console-layout' }]
+    relations: [
+      { sourceId: 'pat-data-properties-tool-separation', relation: 'USES', targetId: 'prim-split-console-layout' },
+      { sourceId: 'pat-data-properties-tool-separation', relation: 'COMPOSES_WITH', targetId: 'pat-syntactic-parameter-contour-linking', rationale: 'Separates data property controls cleanly while rendering syntactic coupling contours among related parameters.' }
+    ]
   },
   {
     id: 'pat-typed-node-socket-graph',
@@ -1083,7 +1118,10 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
     createdAt: '2026-10-19',
     updatedAt: '2026-10-19',
     evidenceIds: [],
-    relations: [{ sourceId: 'pat-typed-node-socket-graph', relation: 'USES', targetId: 'prim-split-console-layout' }]
+    relations: [
+      { sourceId: 'pat-typed-node-socket-graph', relation: 'USES', targetId: 'prim-split-console-layout' },
+      { sourceId: 'pat-typed-node-socket-graph', relation: 'COMPOSES_WITH', targetId: 'pat-dual-model-structural-view', rationale: 'Provides typed node visual idioms complementary to F/R hypergraph structural inspection.' }
+    ]
   },
   {
     id: 'pat-reversible-area-maximization',
@@ -1130,18 +1168,18 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
     type: 'pattern',
     title: 'Consistent Editor Anatomy (BL-PAT-010)',
     shortDescription: 'Standardized layout structure across different editors.',
-    fullDescription: 'Ensures all editors share a consistent internal structure (e.g., header, workspace, toolbar, property panel).',
+    fullDescription: 'Ensures all editors share a consistent internal structure (header with a fixed non-shifting status slot, workspace, toolbar, property panel) and enforce cross-module axis and dimension alignment when rendering comparative planes side by side.',
     lifecycleStatus: 'PROPOSED',
     domainCategory: 'layout',
-    tags: ['blender', 'anatomy', 'consistent'],
-    problemStatement: 'Inconsistent editor layouts increase cognitive load for operators.',
-    solutionSummary: 'Define and enforce a consistent architectural template for all editor components.',
-    tradeOffs: { advantages: ['Reduced cognitive load'], disadvantages: ['May limit specialized UI needs'] },
+    tags: ['blender', 'anatomy', 'consistent', 'alignment'],
+    problemStatement: 'Inconsistent editor layouts, shifting status badges, and misaligned comparison axes increase cognitive load and visual scanning friction for stand operators.',
+    solutionSummary: 'Define and enforce a consistent architectural template for all editor components with fixed header status slots and synchronized cross-module axis alignment.',
+    tradeOffs: { advantages: ['Reduced cognitive load and zero layout jitter across comparison planes'], disadvantages: ['May limit specialized UI needs'] },
     applicability: { purposes: ['RESEARCH_BENCH'], targetLevels: ['RESEARCHER'], minScreens: 1, requiredPeripherals: [], hardConstraints: [] },
     primitiveIds: ['prim-split-console-layout'],
-    authorOrSource: 'Blender (Consistent Editor Anatomy)',
+    authorOrSource: 'Blender (Consistent Editor Anatomy); VEL Layout Hygiene Refinement',
     createdAt: '2026-10-19',
-    updatedAt: '2026-10-19',
+    updatedAt: '2026-12-10',
     evidenceIds: [],
     relations: [{ sourceId: 'pat-consistent-editor-anatomy', relation: 'USES', targetId: 'prim-split-console-layout' }]
   },
@@ -1181,7 +1219,8 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
     evidenceIds: [],
     relations: [
       { sourceId: 'pat-deterministic-reasoning-anchor', relation: 'USES', targetId: 'prim-split-console-layout', rationale: 'DRA reasoning requires a structured layout console to display epistemic separation states.' },
-      { sourceId: 'pat-deterministic-reasoning-anchor', relation: 'COMPOSES_WITH', targetId: 'pat-epistemic-status-labeling', rationale: 'Complements explicit fact, interpretation, and hypothesis labeling.' }
+      { sourceId: 'pat-deterministic-reasoning-anchor', relation: 'COMPOSES_WITH', targetId: 'pat-epistemic-status-labeling', rationale: 'Complements explicit fact, interpretation, and hypothesis labeling.' },
+      { sourceId: 'pat-deterministic-reasoning-anchor', relation: 'COMPOSES_WITH', targetId: 'pat-assumption-contour-explorer', rationale: 'Grounds assumption relaxation and invariant re-evaluation in external deterministic solvers.' }
     ]
   },
   {
@@ -1397,9 +1436,192 @@ export const CANONICAL_PATTERNS: PatternEntity[] = [
       { sourceId: 'pat-visual-analytical-discovery', relation: 'COMPOSES_WITH', targetId: 'pat-scale-invariant-geometric-analytics', rationale: 'Applies scale-separable normalization F = R(B, p; S) and display scale controls during multi-curve comparison.' },
       { sourceId: 'pat-visual-analytical-discovery', relation: 'COMPOSES_WITH', targetId: 'pat-high-rate-signal-inspection', rationale: 'Adjacent inspection pattern sharing synchronized waveform and cursor probes for high-rate transients.' },
       { sourceId: 'pat-visual-analytical-discovery', relation: 'COMPOSES_WITH', targetId: 'pat-epistemic-status-labeling', rationale: 'Separates OBSERVED_VISUAL_FEATURE and DESIGN_HYPOTHESIS from ANALYTICALLY_VERIFIED results.' },
-      { sourceId: 'pat-visual-analytical-discovery', relation: 'COMPOSES_WITH', targetId: 'pat-deterministic-reasoning-anchor', rationale: 'Projects candidate visual hypotheses into external deterministic verification tools.' }
+      { sourceId: 'pat-visual-analytical-discovery', relation: 'COMPOSES_WITH', targetId: 'pat-deterministic-reasoning-anchor', rationale: 'Projects candidate visual hypotheses into external deterministic verification tools.' },
+      { sourceId: 'pat-visual-analytical-discovery', relation: 'COMPOSES_WITH', targetId: 'pat-dual-model-structural-view', rationale: 'Supports VADP Stage 3 representation switching into non-linear F/R structural hypergraph views.' },
+      { sourceId: 'pat-visual-analytical-discovery', relation: 'COMPOSES_WITH', targetId: 'pat-assumption-contour-explorer', rationale: 'Tests sensitivity of candidate VADP regularities when active model assumptions are relaxed.' }
     ]
   },
+  {
+    id: 'pat-syntactic-parameter-contour-linking',
+    type: 'pattern',
+    title: 'Syntactic Parameter Contour Linking',
+    shortDescription: 'Visual syntactic grouping of coupled stand parameters, computation sequences, and model-faithful projection contours directly inside control rails.',
+    fullDescription: 'Groups coupled stand input controls (F_in) and derived readouts using thin geometric bracket contours, directional flow stems, and strict projection boundaries inside the control rail and telemetry panel without forcing full node-graph authoring overhead. Only model-verified couplings and projection lineages are drawn so visual lines never fabricate non-existent dependencies.',
+    lifecycleStatus: 'PROPOSED',
+    domainCategory: 'controls',
+    tags: ['vel', 'contour', 'grouping', 'parameters', 'projection', 'control-rail', 'stand'],
+    problemStatement: 'Operators adjusting multi-parameter laboratory stands lose sight of which inputs couple into the same subsystem invariant or sequential computation stage, yet full node-and-socket editors consume too much rail space.',
+    solutionSummary: 'Render lightweight syntactic contour brackets, sequence markers, and model-faithful projection boundaries around coupled control-rail steppers and status indicators.',
+    tradeOffs: {
+      advantages: [
+        'Clarifies coupled parameter groups and computation order directly in compact control rails',
+        'Avoids screen-space overhead of full node-graph editors during routine tuning'
+      ],
+      disadvantages: [
+        'Degrades into visual clutter if >5–6 parameters are linked in a single rail group',
+        'Requires strict coupling metadata so decorative lines never imply false causal links'
+      ]
+    },
+    applicability: {
+      purposes: ['RESEARCH_BENCH', 'STUDENT_LAB_EXPERIMENT', 'EDUCATIONAL_DEMO'],
+      targetLevels: ['UNDERGRADUATE', 'RESEARCHER'],
+      minScreens: 1,
+      requiredPeripherals: [],
+      hardConstraints: ['Syntactic grouping contours must strictly reflect verified model couplings without fabricated visual links']
+    },
+    primitiveIds: ['prim-stepper-scrubber', 'prim-state-annunciator-matrix'],
+    authorOrSource: 'Atlas Visual Engineering Language Experimental Research (Exp 1, 3, 5)',
+    createdAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    evidenceIds: [],
+    relations: [
+      { sourceId: 'pat-syntactic-parameter-contour-linking', relation: 'USES', targetId: 'prim-stepper-scrubber' },
+      { sourceId: 'pat-syntactic-parameter-contour-linking', relation: 'USES', targetId: 'prim-state-annunciator-matrix' },
+      { sourceId: 'pat-syntactic-parameter-contour-linking', relation: 'COMPOSES_WITH', targetId: 'pat-data-properties-tool-separation', rationale: 'Keeps controls distinct from property sheets while exposing parameter coupling contours.' },
+      { sourceId: 'pat-syntactic-parameter-contour-linking', relation: 'COMPOSES_WITH', targetId: 'pat-causal-impact-highlighting', rationale: 'Combines static parameter coupling contours with dynamic perturbation highlights.' }
+    ]
+  },
+  {
+    id: 'pat-dual-model-structural-view',
+    type: 'pattern',
+    title: 'Dual Geometric & Structural-Semantic Model View',
+    shortDescription: 'Simultaneous rendering of one stand model as an interactive geometric stage and a bipartite F/R structural hypergraph synchronized by SemanticId.',
+    fullDescription: 'Pairs the spatial/geometric stand canvas with an honest structural-semantic F | R | Results view backed by one authoritative semantic core. Systemic multi-entity relations are represented losslessly as a bipartite hypergraph (Entity nodes + explicit Relation R-nodes) with 1st-order ego-graph filtering, bidirectional Hover/Select/Mutate synchronization via SemanticId without feedback loops, distinct visual encoding for relation vs dependency vs constraint vs invariant vs admissibility, and Structural Diff overlays across comparison planes.',
+    lifecycleStatus: 'PROPOSED',
+    domainCategory: 'telemetry',
+    tags: ['dual-model', 'hypergraph', 'frsp', 'semantic-id', 'ego-graph', 'structural-diff', 'stand', 'interface'],
+    problemStatement: 'Inspecting a stand solely as geometry hides non-linear cross-entity F/R invariants and admissibility boundaries, whereas rendering a raw equation graph alone divorces structure from spatial intuition and flattens N-ary relations.',
+    solutionSummary: 'Couple a spatial inspection canvas and a bipartite F/R ego-filtered hypergraph view over one SemanticId synchronization bus, keeping geometric coordinates, structural topology, computed solver results, and epistemic status orthogonal.',
+    tradeOffs: {
+      advantages: [
+        'Eliminates binary flattening loss on N-ary systemic relations (R-nodes)',
+        'Bridges spatial manipulation and structural invariant inspection via 1st-order ego-graph focus',
+        'Supports side-by-side Structural Diff across reference and experimental planes'
+      ],
+      disadvantages: [
+        'Requires dual-pane or wide stand viewport (>= 1280px) and explicit SemanticId mappings',
+        'Full dense hypergraphs must default to 1st-order ego filtering to prevent hairball clutter'
+      ]
+    },
+    applicability: {
+      purposes: ['RESEARCH_BENCH', 'STUDENT_LAB_EXPERIMENT', 'EDUCATIONAL_DEMO'],
+      targetLevels: ['UNDERGRADUATE', 'RESEARCHER'],
+      minScreens: 1,
+      requiredPeripherals: ['Mouse or Stylus'],
+      hardConstraints: [
+        'Both views must read from one authoritative semantic core without circular mutation loops',
+        'Must not conflate spatial UI projection with mathematical proof status'
+      ]
+    },
+    primitiveIds: ['prim-crosshair-canvas', 'prim-split-console-layout', 'prim-state-annunciator-matrix'],
+    authorOrSource: 'Dual Model Representation & FRSP Consolidation Research',
+    createdAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    evidenceIds: [],
+    contract: {
+      inputPorts: [
+        { id: 'authoritative_model_core', type: 'SemanticModelCore', description: 'Unified stand model core with stable SemanticId identifiers', required: true },
+        { id: 'hypergraph_fr_relations', type: 'BipartiteFRHypergraph', description: 'Entity nodes and N-ary Relation R-nodes distinguishing constraints, invariants, and admissibility', required: true },
+        { id: 'active_semantic_focus', type: 'SemanticSelectionEvent', description: 'Current Hover, Select, or Mutate SemanticId state', required: false },
+        { id: 'comparison_baseline_core', type: 'SemanticModelCore', description: 'Optional locked reference core for Structural Diff overlays', required: false }
+      ],
+      outputPorts: [
+        { id: 'synchronized_dual_views', type: 'DualModelViewState', description: 'Coordinated geometric stage and F | R | Results structural panel' },
+        { id: 'ego_filtered_hypergraph', type: 'FirstOrderEgoGraph', description: '1st-order neighborhood around the focused SemanticId avoiding hairball graphs' },
+        { id: 'structural_diff_summary', type: 'StructuralDiffReport', description: 'Delta vs preserved invariant classification across compared planes' }
+      ],
+      guarantees: [
+        'N-ary systemic relations remain explicit R-nodes rather than flattened binary edges',
+        'Hover/Select/Mutate synchronization uses loop-free single-authority state propagation',
+        'Geometric canvas, structural graph, computed residuals, and epistemic status stay cleanly decoupled'
+      ],
+      constraints: [
+        'UI layer visualizes model and solver structures only; it does not act as a symbolic theorem prover'
+      ],
+      version: '0.1.0'
+    },
+    relations: [
+      { sourceId: 'pat-dual-model-structural-view', relation: 'USES', targetId: 'prim-crosshair-canvas' },
+      { sourceId: 'pat-dual-model-structural-view', relation: 'USES', targetId: 'prim-split-console-layout' },
+      { sourceId: 'pat-dual-model-structural-view', relation: 'USES', targetId: 'prim-state-annunciator-matrix' },
+      { sourceId: 'pat-dual-model-structural-view', relation: 'COMPOSES_WITH', targetId: 'pat-unified-semantic-selection', rationale: 'Reuses SemanticId Hover/Select/Mutate synchronization discipline across both views.' },
+      { sourceId: 'pat-dual-model-structural-view', relation: 'COMPOSES_WITH', targetId: 'pat-reference-experiment-dual-workspace', rationale: 'Supports Structural Diff overlays across reference and experimental stand planes.' },
+      { sourceId: 'pat-dual-model-structural-view', relation: 'COMPOSES_WITH', targetId: 'pat-visual-analytical-discovery', rationale: 'Provides structural F/R hypergraph projection for VADP Stage 3 representation switching.' },
+      { sourceId: 'pat-dual-model-structural-view', relation: 'COMPOSES_WITH', targetId: 'pat-typed-node-socket-graph', rationale: 'Shares graph visual discipline while preserving lossless N-ary R-nodes.' },
+      { sourceId: 'pat-dual-model-structural-view', relation: 'COMPOSES_WITH', targetId: 'pat-assumption-contour-explorer', rationale: 'Overlays invariant reclassification states and DoF deltas directly on structural hypergraph nodes.' }
+    ]
+  },
+  {
+    id: 'pat-assumption-contour-explorer',
+    type: 'pattern',
+    title: 'Interactive Assumption & Constraint-Relaxation Explorer',
+    shortDescription: 'Stand UI pattern for toggling active assumptions/constraints and inspecting solver-backed DoF shifts and 5-state invariant transitions.',
+    fullDescription: 'Allows operators and students on geometric or analytical stands to toggle active axioms and boundary constraints (distinct from continuous numeric parameter sliders) and inspect the resulting Degrees-of-Freedom delta, justification sets, and five-way invariant status reclassification (STILL_GUARANTEED | IMPLIED_REDUNDANT | NO_LONGER_GUARANTEED | CONTRADICTED | UNKNOWN_SOLVER_LIMIT). Enforces a strict boundary where an external ATMS or constraint solver computes logical derivations and justification traces while the stand interface displays provenance without conflating numerical residuals (|Delta| ~= 0) with proof.',
+    lifecycleStatus: 'PROPOSED',
+    domainCategory: 'guidance',
+    tags: ['assumptions', 'constraints', 'relaxation', 'invariants', 'atms', 'dof', 'epistemic', 'stand', 'interface'],
+    problemStatement: 'In parametric and geometric stands, toggling an assumption or relaxing a constraint often breaks hidden invariants or masks logically redundant guarantees unless the UI separates continuous parameter tweaks from structural axiom relaxation and tracks multi-path derivations.',
+    solutionSummary: 'Provide an Assumption Contour rail paired with a synchronized canvas and consequence annunciator matrix backed by an external solver justification trace across five explicit invariant states.',
+    tradeOffs: {
+      advantages: [
+        'Prevents naive boolean toggle bugs when an invariant still holds via an alternative derivation path (IMPLIED_REDUNDANT)',
+        'Makes Degrees-of-Freedom gains and lost invariants visually inspectable during mathematical exploration',
+        'Preserves UNKNOWN_SOLVER_LIMIT honesty when external solver coverage ends'
+      ],
+      disadvantages: [
+        'Requires an external constraint/ATMS or symbolic justification backend; UI cannot infer proofs on its own',
+        'Adds cognitive density if too many coupled assumptions are exposed simultaneously without grouping'
+      ]
+    },
+    applicability: {
+      purposes: ['RESEARCH_BENCH', 'STUDENT_LAB_EXPERIMENT', 'EDUCATIONAL_DEMO'],
+      targetLevels: ['UNDERGRADUATE', 'RESEARCHER'],
+      minScreens: 1,
+      requiredPeripherals: [],
+      hardConstraints: [
+        'External solver proof/justification evaluation must remain decoupled from stand UI rendering',
+        'Numerical coincidence (|Delta| ~= 0) must never be labeled STILL_GUARANTEED without solver/symbolic justification',
+        'Unsupported or undecidable solver queries must emit UNKNOWN_SOLVER_LIMIT instead of guessing truth'
+      ]
+    },
+    primitiveIds: ['prim-state-annunciator-matrix', 'prim-split-console-layout', 'prim-crosshair-canvas'],
+    authorOrSource: 'Polymorphic Representation & Constraint Relaxation Research',
+    createdAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    evidenceIds: [],
+    contract: {
+      inputPorts: [
+        { id: 'base_assumption_set', type: 'AssumptionContourSpec', description: 'Baseline active axioms, constraints, and parameter domain assumptions', required: true },
+        { id: 'toggled_constraint_contour', type: 'AssumptionToggleState', description: 'Operator-selected active vs relaxed assumption contour (structural toggle distinct from numeric parameter shift)', required: true },
+        { id: 'solver_justification_trace', type: 'ExternalJustificationResult', description: 'Justification sets, delta DoF, and invariant classification returned by an external solver/ATMS', required: true }
+      ],
+      outputPorts: [
+        { id: 'assumption_diff_view', type: 'AssumptionContourDiff', description: 'Highlighted active, relaxed, and newly introduced assumption changes' },
+        { id: 'invariant_reclassification_matrix', type: 'InvariantStatusMatrix', description: 'Consequence table classifying invariants into STILL_GUARANTEED | IMPLIED_REDUNDANT | NO_LONGER_GUARANTEED | CONTRADICTED | UNKNOWN_SOLVER_LIMIT' },
+        { id: 'dof_and_epistemic_delta', type: 'DofEpistemicDeltaReport', description: 'Degrees-of-Freedom shift and explicit solver/numerical provenance distinction' }
+      ],
+      guarantees: [
+        'Treats solver proof status and numerical test samples as strictly orthogonal dimensions',
+        'Handles multi-path derivations via justification sets rather than naive flip-on-first-disable logic',
+        'Surfaces UNKNOWN_SOLVER_LIMIT whenever the external solver cannot decide an invariant'
+      ],
+      constraints: [
+        'Does not execute symbolic theorem proving inside the UI layer',
+        'Cannot claim mathematical validity from visual inspection or finite floating-point checks alone'
+      ],
+      version: '0.1.0'
+    },
+    relations: [
+      { sourceId: 'pat-assumption-contour-explorer', relation: 'USES', targetId: 'prim-state-annunciator-matrix' },
+      { sourceId: 'pat-assumption-contour-explorer', relation: 'USES', targetId: 'prim-split-console-layout' },
+      { sourceId: 'pat-assumption-contour-explorer', relation: 'USES', targetId: 'prim-crosshair-canvas' },
+      { sourceId: 'pat-assumption-contour-explorer', relation: 'COMPOSES_WITH', targetId: 'pat-epistemic-status-labeling', rationale: 'Labels solver-proven invariants distinctly from numerical observations and solver limits.' },
+      { sourceId: 'pat-assumption-contour-explorer', relation: 'COMPOSES_WITH', targetId: 'pat-deterministic-reasoning-anchor', rationale: 'Routes axiom relaxation re-evaluation to deterministic external verification.' },
+      { sourceId: 'pat-assumption-contour-explorer', relation: 'COMPOSES_WITH', targetId: 'pat-preview-validate-commit', rationale: 'Validates structural assumption relaxations and surfaces degeneracy or contradiction before commit.' },
+      { sourceId: 'pat-assumption-contour-explorer', relation: 'COMPOSES_WITH', targetId: 'pat-dual-model-structural-view', rationale: 'Projects invariant status changes directly onto the F/R structural hypergraph and geometric stage.' },
+      { sourceId: 'pat-assumption-contour-explorer', relation: 'COMPOSES_WITH', targetId: 'pat-visual-analytical-discovery', rationale: 'Supports VADP sensitivity analysis under toggled mathematical assumptions.' }
+    ]
+  }
 ];
 
 export const CANONICAL_CONFIGURATIONS: ConfigurationEntity[] = [

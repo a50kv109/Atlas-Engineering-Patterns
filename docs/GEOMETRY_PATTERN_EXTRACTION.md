@@ -5,7 +5,7 @@
 **Canonical Entities:**
 - `pat-parametric-geometry-identification` (`SPECIFIED`)
 - `pat-scale-invariant-geometric-analytics` (`PROPOSED`)  
-**Related Documents:** `docs/PATTERN_DRA.md`, `docs/ONTOLOGY.md`, `docs/ATLAS_PATTERN_PASSPORT_PILOT.md`, [FORMULA_RELATION_SEPARATION_PATTERN.md](research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md) (`PROPOSED` methodology)
+**Related Documents:** `docs/PATTERN_DRA.md`, `docs/ONTOLOGY.md`, `docs/ATLAS_PATTERN_PASSPORT_PILOT.md`, [FORMULA_RELATION_SEPARATION_PATTERN.md](research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md) (`PROPOSED` methodology), [COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md](research/COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md) (`PROPOSED`), [VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md](research/VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md) (`PROPOSED`)
 
 ---
 
@@ -13,14 +13,16 @@
 
 Geometric and kinematic research stands (2D planar geometry benches, optical/laser alignment tables, linkage kinematics rigs, architectural plan analyzers, and 3D CAD/wireframe testbeds) share a recurring set of human-machine interface and analytical presentation challenges.
 
-To keep **Atlas Engineering Patterns** strictly within its scope boundary (stand interfaces, telemetry/analytical presentation, parameter controls, and epistemic safeguards rather than standalone math/physics engines), this document extracts two reusable **interface & analytical architecture patterns**:
+To keep **Atlas Engineering Patterns** strictly within its scope boundary (stand interfaces, telemetry/analytical presentation, parameter controls, and epistemic safeguards rather than standalone math/physics engines), this document extracts two core **interface & analytical architecture patterns**:
 
 1. **Parametric Geometry Identification (`pat-parametric-geometry-identification`)** — how a stand interface presents, controls, and audits inverse model-to-observation alignment without masquerading inferred parameters as raw measurements.
 2. **Scale-Separable Analytical Representation (`pat-scale-invariant-geometric-analytics`)** — how an analytical stand view decouples intrinsic geometric laws ($B$), variable perturbations ($p$), dimensionless normalization, physical units, and user-selectable measurement/display scales ($S$) under $F = R(B, p; S)$.
 
 Both patterns are recorded as **generalized stand design experience** (`Evidence`: none yet; `evidenceIds: []`) rather than stand-specific empirical proofs.
 
-> **Related General Method (`PROPOSED`):** A domain-agnostic generalization of organizing mathematical models inside geometric and analytical stands—separating standalone formula foundations (`F`) from systemic multi-entity relations (`R`)—is documented separately as the **Formula–Relation Separation Pattern (FRSP)** in [docs/research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md](research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md).
+> **Related General Methods & Consolidated Stand Patterns (`PROPOSED`):**
+> - **Model Separation:** Domain-agnostic separation of standalone computational foundations (`F`) from multi-entity systemic couplings (`R`) is documented as **FRSP** in [FORMULA_RELATION_SEPARATION_PATTERN.md](research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md).
+> - **Control-Rail & Dual-View Extensions (`evidenceIds: []`):** Subsequent visual-ergonomic and structural-exploration consolidation added four complementary `PROPOSED` records in `src/atlas/canonicalData.ts`: `prim-inline-schematic-selector`, `pat-syntactic-parameter-contour-linking`, `pat-dual-model-structural-view`, and `pat-assumption-contour-explorer`.
 
 ---
 

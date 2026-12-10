@@ -52,9 +52,9 @@ The architecture decouples:
 
 ### 3.1 Canonical Data Layer (`src/atlas/canonicalData.ts`)
 
-The canonical data layer is the single source of truth for all established engineering knowledge in the repository. It defines 56 canonical records (53 vetted baseline records + 2 geometry stand patterns + `pat-visual-analytical-discovery` in `SPECIFIED`/`PROPOSED` status) across five distinct entity types:
-- **Primitives (`prim-*`)**: Scrolling time-series strips, calibrated gauge dials, emergency e-stop banners, bounded numeric steppers, coordinate crosshair canvases, state annunciator matrices, asymmetric split console layouts, and multichannel spectrographic waterfalls.
-- **Patterns (`pat-*`)**: Calibrated multi-sensor telemetry consoles, guided student experiment steppers, high-rate signal inspections, dual-operator safety interlocks, multi-screen synced overview/drilldown consoles, graceful hardware drift alerting, consistent editor anatomy, and Deterministic Reasoning Anchor (DRA).
+The canonical data layer is the single source of truth for all established engineering knowledge in the repository. It defines 60 canonical records (9 primitives, 37 patterns, 6 configurations, 4 implementations, and 4 evidence records) across five distinct entity types:
+- **Primitives (`prim-*`)**: Scrolling time-series strips, calibrated gauge dials, emergency e-stop banners, bounded numeric steppers, coordinate crosshair canvases, state annunciator matrices, asymmetric split console layouts, multichannel spectrographic waterfalls, and inline schematic mode selectors (`PROPOSED`).
+- **Patterns (`pat-*`)**: Calibrated multi-sensor telemetry consoles, guided student experiment steppers, high-rate signal inspections, dual-operator safety interlocks, multi-screen synced overview/drilldown consoles, graceful hardware drift alerting, consistent editor anatomy, Deterministic Reasoning Anchor (DRA), Geometry Identification & Scale-Separable Analytics, VADP, Syntactic Parameter Contour Linking (`PROPOSED`), Dual Geometric & Structural-Semantic Model View (`PROPOSED`), and Interactive Assumption & Constraint-Relaxation Explorer (`PROPOSED`).
 - **Stand Configurations (`cfg-*`)**: Subsonic educational wind tunnels, continuous research chemostat bioreactors, and pulsed high-voltage testbeds.
 - **Implementations (`impl-*`)**: React 19 / Canvas 2D telemetry clients, embedded Qt/QML touch clients, and Qt 6 C++ interlocked consoles.
 - **Evidence Records (`evid-*`)**: ISO 9241-110 ergonomic display studies, university student trials, safety audits, and interface architecture analyses.
@@ -96,7 +96,7 @@ An automated evaluation framework running 12 formal criteria covering domain bou
 
 | Subsystem | Implemented & Verified | Limitations & Honest Status |
 | :--- | :--- | :--- |
-| **Canonical Records** | 56 typed records with stable IDs | Stored in in-memory TypeScript module; database-free. |
+| **Canonical Records** | 60 typed records with stable IDs | Stored in in-memory TypeScript module; database-free. |
 | **Graph Construction** | Dynamic edge extraction, typed validation | In-memory graph; graph query language (e.g. Cypher) not implemented. |
 | **Retrieval Engine** | Deterministic rule-based scoring & gap detection | Heuristic scoring formula; ML/LLM-based semantic interpretation is optional. |
 | **Live Stand Preview** | Canvas 2D waveform buffer & parameter controls | Interactive client-side simulation; real DAQ requires hardware WebSocket bridge. |

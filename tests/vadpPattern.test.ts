@@ -36,8 +36,8 @@ function runVadpPatternTests() {
   const uniqueIds = new Set(ids);
   assert(uniqueIds.size === ALL_CANONICAL_ENTITIES.length, 'All canonical entity IDs remain strictly unique');
   assert(
-    ALL_CANONICAL_ENTITIES.length === 56,
-    `Backward compatibility: 53 baseline + 2 geometry patterns + 1 VADP = 56 entities (found ${ALL_CANONICAL_ENTITIES.length})`
+    ALL_CANONICAL_ENTITIES.length === 60,
+    `Backward compatibility: 56 prior + 1 VEL primitive + 3 consolidated patterns = 60 entities (found ${ALL_CANONICAL_ENTITIES.length})`
   );
   assert(
     vadp?.lifecycleStatus === 'PROPOSED' && vadp.evidenceIds.length === 0,

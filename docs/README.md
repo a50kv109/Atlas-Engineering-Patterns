@@ -1,7 +1,7 @@
 # Index of Project Documentation
 
 **Status:** `PRELIMINARY`  
-**Last Updated:** 2026-11-30  
+**Last Updated:** 2026-12-10  
 **Scope:** Navigation hub for all technical documentation, architectural specifications, implementation reports, and integration audits in the repository.
 
 ---
@@ -40,6 +40,7 @@
 
 ## Category 7: Testing and Audit Reports
 * [ATLAS_INDEPENDENT_CAPABILITY_ASSESSMENT.md](ATLAS_INDEPENDENT_CAPABILITY_ASSESSMENT.md) — Independent technical capability discovery and assessment across `src/atlas/`, `pattern_lens/`, `NHFG`, and `docs/`, separating `CONFIRMED_IMPLEMENTED`, `PARTIALLY_IMPLEMENTED`, `DOCUMENTED_ONLY`, `INFERRED_FROM_ARCHITECTURE`, and `NOT_SUPPORTED` capabilities (`AUDIT`)
+* [ENGINEERING_KNOWLEDGE_CONSOLIDATION_REPORT.md](../ENGINEERING_KNOWLEDGE_CONSOLIDATION_REPORT.md) — Comprehensive audit and repository integration report consolidating VEL visual ergonomics, Dual Model F/R hypergraph views, cognitive representation selection, constraint relaxation UI contracts, and visual-knowledge transfer (`60` canonical entities; zero test regressions)
 * [ATLAS_MISSION_ALIGNMENT_AUDIT.md](ATLAS_MISSION_ALIGNMENT_AUDIT.md) — Atlas / ECL Purpose & Mission Alignment Audit (`MISSION_ALIGNMENT_COMPLETE_WITH_GAPS`) (`PRELIMINARY` / `AUDIT`)
 * [POST_AUDIT_BASELINE_V1.md](POST_AUDIT_BASELINE_V1.md) — Post-Audit Baseline v1: GitHub synchronization check, documentation & canonical integrity, and AI-agent usability review (`SOURCE-CONFIRMED`)
 * [REPOSITORY_AUDIT_REPORT.md](REPOSITORY_AUDIT_REPORT.md) — Comprehensive repository audit report, findings classification, and corrections log (`SOURCE-CONFIRMED`)
@@ -65,4 +66,6 @@
 * [Cross-Agent Empirical Validation Protocol (Stage R2.1)](research/engineering-cognition/CROSS_AGENT_VALIDATION_PROTOCOL.md) — Reproducible $\ge 3$ independent LLM empirical protocol, 10-task corpus, semantic comparison metrics, and R3 gating thresholds (`NOT_YET_EXECUTED`, `PRELIMINARY` / `PROPOSED`)
 * [Stage R2.1 Completion Audit](research/engineering-cognition/STAGE_R2_1_COMPLETION_AUDIT.md) — Independent audit of Draft 2020-12 schema/validator boundaries, `11` fixtures, canonical `BL-07` tags, registry governance, and `R2_1_COMPLETE_WITH_LIMITATIONS` verdict (`PRELIMINARY` / `RESEARCH`)
 * [Stage R2.2 Independent Validation Report](research/engineering-cognition/STAGE_R2_2_INDEPENDENT_VALIDATION_REPORT.md) — `Ajv2020 8.20.0` Draft 2020-12 schema & fixture validation, Layer B semantic audit, `0/3` external LLM environment disclosure, and **`R2_2_COMPLETE_WITH_LIMITATIONS`** verdict (`PRELIMINARY` / `RESEARCH`)
-* [Formula–Relation Separation Pattern (FRSP)](research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md) — Proposed methodology (`ecl-method-formula-relation-separation`) separating standalone computational formula foundations (`F`) from multi-entity systemic relations (`R`) across an acyclic F/R dependency graph with orthogonal mathematical-proof vs. verification-check tracking (`PROPOSED` / `PRELIMINARY`; zero canonical or runtime changes)
+* [Formula–Relation Separation Pattern (FRSP)](research/engineering-cognition/FORMULA_RELATION_SEPARATION_PATTERN.md) — Proposed methodology (`ecl-method-formula-relation-separation`) separating standalone computational formula foundations (`F`) from multi-entity systemic relations (`R`) across an acyclic F/R dependency graph with orthogonal mathematical-proof vs. verification-check tracking (`PROPOSED` / `PRELIMINARY`; zero runtime changes)
+* [Visual Engineering Language (VEL) — Architectural Audit & Ergonomic Methodology](research/VISUAL_ENGINEERING_LANGUAGE_RESEARCH.md) — Consolidated visual-ergonomic methodology (4 levels A–D, 1970 documentary epistemic boundary, WCAG/a11y fixes, 6 conceptual stand experiments, and duplicate triage yielding `prim-inline-schematic-selector` and `pat-syntactic-parameter-contour-linking`) (`PROPOSED` / `PRELIMINARY`; `NOT_VERIFIED`)
+* [Cognitive Representation Selection, Dual Model Representation & Assumption-Contour Exploration](research/COGNITIVE_REPRESENTATION_AND_MODEL_EXPLORATION.md) — Consolidated methodology for single-semantic-core polymorphic projections (extending VADP Stage 3), lossless bipartite `F | R | Results` hypergraphs (`pat-dual-model-structural-view`), sound solver-backed assumption-relaxation exploration (`pat-assumption-contour-explorer`), and filtered visual-knowledge ergonomics (`PROPOSED` / `PRELIMINARY`; `NOT_VERIFIED`)

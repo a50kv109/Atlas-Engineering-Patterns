@@ -148,7 +148,7 @@ function runNhfgTests() {
 
   // SUITE 6: Backward Compatibility with Atlas Core
   console.log('\n--- 6. Backward Compatibility with Atlas Core ---');
-  assert(ALL_CANONICAL_ENTITIES.length === 56, `Canonical entity count is 56 (53 baseline + 2 geometry patterns + 1 VADP pattern, found ${ALL_CANONICAL_ENTITIES.length})`);
+  assert(ALL_CANONICAL_ENTITIES.length === 60, `Canonical entity count is 60 (56 prior + 1 VEL primitive + 3 consolidated patterns, found ${ALL_CANONICAL_ENTITIES.length})`);
 
   console.log('================================================================');
   console.log(`TOTAL NHFG TESTS: ${passed + failed} | PASSED: ${passed} | FAILED: ${failed}`);
